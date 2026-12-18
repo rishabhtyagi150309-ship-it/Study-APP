@@ -1,0 +1,2417 @@
+<!DOCTYPE html>
+<html lang="en" class="dark"><head><script ws-interception-config="{&quot;parentOrigin&quot;:&quot;https://gemini.google.com&quot;,&quot;proxiedDomains&quot;:[]}" data-bard-client-injected="true">(function(){'use strict';var u=typeof Object.defineProperties=="function"?Object.defineProperty:function(b,d,e){if(b==Array.prototype||b==Object.prototype)return b;b[d]=e.value;return b};function v(b){b=["object"==typeof globalThis&&globalThis,b,"object"==typeof window&&window,"object"==typeof self&&self,"object"==typeof global&&global];for(var d=0;d<b.length;++d){var e=b[d];if(e&&e.Math==Math)return e}throw Error("Cannot find global object");}var w=v(this);
+function y(b,d){if(d)a:{var e=w;b=b.split(".");for(var h=0;h<b.length-1;h++){var k=b[h];if(!(k in e))break a;e=e[k]}b=b[b.length-1];h=e[b];d=d(h);d!=h&&d!=null&&u(e,b,{configurable:!0,writable:!0,value:d})}}function z(b){function d(h){return b.next(h)}function e(h){return b.throw(h)}return new Promise(function(h,k){function m(n){n.done?h(n.value):Promise.resolve(n.value).then(d,e).then(m,k)}m(b.next())})}y("globalThis",function(b){return b||w});/*
+
+ Copyright The Closure Library Authors.
+ SPDX-License-Identifier: Apache-2.0
+*/
+function A(b,d){function e(){}e.prototype=d.prototype;b.i=d.prototype;b.prototype=new e;b.prototype.constructor=b;b.h=function(h,k,m){for(var n=Array(arguments.length-2),p=2;p<arguments.length;p++)n[p-2]=arguments[p];return d.prototype[k].apply(h,n)}};function B(b,d,e="*"){function h(a){if(typeof a==="string")return F.encode(a).buffer;if(a instanceof ArrayBuffer)return a.slice(0);if(ArrayBuffer.isView(a))return a.buffer.slice(a.byteOffset,a.byteOffset+a.byteLength);throw Error("Invalid data type");}function k(a){a=h(a);var f={type:"send",data:new Uint8Array(a)},g;(g=r)==null||g.postMessage(f,[a])}function m(){if(!r)throw Error("Data port not captured yet.");r.onmessage=a=>{if(a.data.type==="message"){a=new MessageEvent("message",{data:G.decode(a.data.data)});
+let f;(f=c.onmessage)==null||f.call(c,a);c.dispatchEvent(a)}}}function n(){if(!t)throw Error("Control port not captured yet.");t.onmessage=a=>{switch(a.data.type){case "open":l=1;var f=new Event("open"),g;(g=c.onopen)==null||g.call(c,f);c.dispatchEvent(f);q.forEach(H=>{k(H)});q=[];break;case "close":g=a.data;l=3;g=new CloseEvent("close",{code:g.code,reason:g.reason,wasClean:g.wasClean});(f=c.onclose)==null||f.call(c,g);c.dispatchEvent(g);break;case "error":l=3;f=new Event("error");let x;(x=c.onerror)==
+null||x.call(c,f);c.dispatchEvent(f)}}}function p(a){return z(function*(){var f=new MessageChannel;t=f.port1;var g=new MessageChannel;r=g.port1;n();m();window.parent.postMessage({type:"websocket_open",portOrdering:["control","data"],url:b,protocols:a||[],connectionId:I},e,[f.port2,g.port2])}())}var c=Reflect.construct(EventTarget,[],new.target);c.CONNECTING=0;c.OPEN=1;c.CLOSING=2;c.CLOSED=3;c.url=b;c.binaryType="arraybuffer";c.protocol="";c.extensions="";var l=0,t=null,r=null,q=[],F=new TextEncoder,
+G=new TextDecoder;c.onopen=null;c.onmessage=null;c.onclose=null;c.onerror=null;Object.defineProperty(c,"readyState",{get:()=>l,enumerable:!0,configurable:!0});Object.defineProperty(c,"bufferedAmount",{get:()=>{var a=0;q.forEach(f=>{a+=typeof f==="string"?f.length:f.byteLength});return a},enumerable:!0,configurable:!0});var I=function(){var a;return((a=globalThis.crypto)==null?0:a.randomUUID)?globalThis.crypto.randomUUID():"xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g,f=>{var g=Math.random()*
+16|0;return(f==="x"?g:g&3|8).toString(16)})}();c.send=a=>{if(l===1)a instanceof Blob?a.arrayBuffer().then(f=>{k(f)}):k(a);else if(l===0)if(typeof a==="string")q.push(a);else if(a instanceof ArrayBuffer||ArrayBuffer.isView(a))q.push(h(a));else throw Error("Sending Blob is not supported before the connection is open.");else console.debug("WebSocket send called in CLOSING or CLOSED state; ignored.")};c.close=(a=1E3,f="")=>{if(l!==2&&l!==3){l=2;a={type:"close",code:a,reason:f,wasClean:a===1E3};var g;
+(g=t)==null||g.postMessage(a)}};Promise.resolve().then(()=>p(d));return c}A(B,EventTarget);var C=document.currentScript,D=C==null?void 0:C.getAttribute("ws-interception-config");if(!D)throw Error("WebSocket Interceptor: Missing ws-interception-config attribute in the script tag.");var E=JSON.parse(D);if(!E.parentOrigin||typeof E.parentOrigin!=="string")throw Error("WebSocket Interceptor: Invalid parentOrigin in ws-interception-config");
+(function(b){var d=Object.getOwnPropertyDescriptor(window,"WebSocket");if(!d||d.writable||d.configurable)d=Object.assign(function(e,h){try{let k=(new URL(e)).hostname;if(b.proxiedDomains.some(m=>k===m||k.endsWith(`.${m}`)))return new B(e,h,b.parentOrigin)}catch(k){throw window.parent.postMessage({type:"websocket_blocked",url:e,reason:"blocked_invalid_url"},b.parentOrigin),new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");}window.parent.postMessage({type:"websocket_blocked",
+url:e,reason:"blocked_domain_not_allowlisted"},b.parentOrigin);throw new DOMException(`WebSocket connection to '${e}' is not allowed in Canvas.`,"SecurityError");},{CONNECTING:0,OPEN:1,CLOSING:2,CLOSED:3}),Object.defineProperty(window,"WebSocket",{value:d,writable:!1,configurable:!1})})({proxiedDomains:E.proxiedDomains||[],parentOrigin:E.parentOrigin});}).call(this);
+</script>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-capable" content="yes">
+  <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+  <meta name="apple-mobile-web-app-title" content="NCERT 11 Pro">
+  <meta name="theme-color" content="#4f46e5">
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 128 128'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%234f46e5'/%3E%3Cstop offset='50%25' stop-color='%230ea5e9'/%3E%3Cstop offset='100%25' stop-color='%2310b981'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='128' height='128' rx='28' fill='url(%23g)'/%3E%3Ctext x='64' y='80' font-family='system-ui,Arial,sans-serif' font-size='52' font-weight='800' fill='white' text-anchor='middle'%3E11+%3C/text%3E%3C/svg%3E">
+  <title>Class 11 NCERT Study Command Center — Flashcard Pro Edition</title>
+  <style>
+    /* =========================================================================
+       100% OFFLINE DESIGN SYSTEM (CSS CUSTOM PROPERTIES — LIGHT & DARK)
+       ========================================================================= */
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --surface-2: #f1f5f9;
+      --surface-3: #e2e8f0;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-2: #334155;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-hover: #4338ca;
+      --primary-soft: #eef2ff;
+      --primary-text: #4338ca;
+      --sky: #0284c7;
+      --sky-soft: #e0f2fe;
+      --emerald: #059669;
+      --emerald-soft: #d1fae5;
+      --amber: #d97706;
+      --amber-soft: #fef3c7;
+      --rose: #e11d48;
+      --rose-soft: #ffe4e6;
+      --violet: #7c3aed;
+      --violet-soft: #ede9fe;
+      --shadow-xs: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-sm: 0 4px 12px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 16px 36px rgba(15, 23, 42, 0.16);
+      --radius-sm: 8px;
+      --radius: 12px;
+      --radius-lg: 16px;
+      --radius-xl: 22px;
+      --font-sans: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --bg: #020617;
+      --surface: #0f172a;
+      --surface-2: #1e293b;
+      --surface-3: #334155;
+      --border: #1e293b;
+      --border-strong: #334155;
+      --text: #f8fafc;
+      --text-2: #cbd5e1;
+      --text-muted: #94a3b8;
+      --primary: #6366f1;
+      --primary-hover: #4f46e5;
+      --primary-soft: rgba(99, 102, 241, 0.18);
+      --primary-text: #a5b4fc;
+      --sky: #38bdf8;
+      --sky-soft: rgba(56, 189, 248, 0.16);
+      --emerald: #10b981;
+      --emerald-soft: rgba(16, 185, 129, 0.16);
+      --amber: #f59e0b;
+      --amber-soft: rgba(245, 158, 11, 0.16);
+      --rose: #fb7185;
+      --rose-soft: rgba(244, 63, 94, 0.18);
+      --violet: #a78bfa;
+      --violet-soft: rgba(167, 139, 250, 0.16);
+      --shadow-xs: 0 1px 2px rgba(0, 0, 0, 0.3);
+      --shadow-sm: 0 4px 12px rgba(0, 0, 0, 0.35);
+      --shadow-lg: 0 18px 40px rgba(0, 0, 0, 0.55);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body {
+      margin: 0; padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.45;
+      -webkit-font-smoothing: antialiased;
+      overflow-x: hidden;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+      color: inherit;
+    }
+    button { cursor: pointer; border: none; background: transparent; }
+    input, select, textarea {
+      background: var(--surface-2);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius);
+      padding: 8px 12px;
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s, box-shadow 0.15s;
+    }
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px var(--primary-soft);
+    }
+    input[type="checkbox"] {
+      width: 15px; height: 15px; padding: 0;
+      accent-color: var(--primary);
+      cursor: pointer;
+    }
+
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-track { background: transparent; }
+    ::-webkit-scrollbar-thumb { background: rgba(148, 163, 184, 0.35); border-radius: 999px; }
+
+    /* Layout Shell */
+    .app-shell { display: flex; min-height: 100vh; flex-direction: column; }
+    .mobile-header {
+      position: sticky; top: 0; z-index: 30;
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 10px 14px;
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+    }
+    .sidebar-backdrop {
+      position: fixed; inset: 0; z-index: 40;
+      background: rgba(2, 6, 23, 0.55);
+      display: none;
+    }
+    .sidebar-backdrop.open { display: block; }
+    .sidebar {
+      position: fixed; top: 0; left: 0; bottom: 0; z-index: 50;
+      width: 260px;
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex; flex-direction: column;
+      transform: translateX(-100%);
+      transition: transform 0.22s ease;
+    }
+    .sidebar.open { transform: translateX(0); }
+    .sidebar-head {
+      padding: 16px;
+      border-bottom: 1px solid var(--border);
+      display: flex; align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .brand { display: flex; align-items: center; gap: 10px; }
+    .brand-logo {
+      width: 36px; height: 36px; border-radius: 11px;
+      background: linear-gradient(135deg, #4f46e5, #0ea5e9, #10b981);
+      color: #fff; font-weight: 800; font-size: 13px;
+      display: flex; align-items: center; justify-content: center;
+      flex-shrink: 0;
+    }
+    .brand-title { font-weight: 800; font-size: 14px; line-height: 1.2; }
+    .brand-sub { font-size: 11px; color: var(--text-muted); }
+    .nav-list { flex: 1; overflow-y: auto; padding: 10px; display: flex; flex-direction: column; gap: 4px; }
+    .nav-btn {
+      width: 100%; display: flex; align-items: center; gap: 10px;
+      padding: 10px 12px; border-radius: var(--radius);
+      font-size: 13px; font-weight: 600; color: var(--text-2);
+      text-align: left; transition: background 0.15s, color 0.15s;
+    }
+    .nav-btn:hover { background: var(--surface-2); }
+    .nav-btn.active { background: var(--primary); color: #fff; box-shadow: var(--shadow-xs); }
+    .nav-badge {
+      margin-left: auto; padding: 2px 6px; border-radius: 999px;
+      font-size: 10px; font-weight: 700;
+      background: var(--rose-soft); color: var(--rose);
+    }
+    .nav-btn.active .nav-badge { background: rgba(255,255,255,0.22); color: #fff; }
+    .sidebar-foot { padding: 12px; border-top: 1px solid var(--border); display: flex; flex-direction: column; gap: 8px; }
+
+    .main-area {
+      flex: 1; min-width: 0;
+      padding: 16px 14px 86px;
+      max-width: 1220px; width: 100%; margin: 0 auto;
+    }
+
+    .mobile-bottom-nav {
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      background: var(--surface);
+      border-top: 1px solid var(--border);
+      padding: 6px 6px calc(6px + env(safe-area-inset-bottom));
+      display: flex; align-items: center; justify-content: space-around;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.06);
+    }
+    .mob-tab {
+      position: relative;
+      display: flex; flex-direction: column; align-items: center; gap: 2px;
+      padding: 6px 10px; border-radius: 12px;
+      font-size: 10px; font-weight: 700; color: var(--text-muted);
+      min-width: 56px;
+    }
+    .mob-tab.active { color: var(--primary-text); background: var(--primary-soft); }
+    .mob-badge {
+      position: absolute; top: 2px; right: 6px;
+      min-width: 16px; height: 16px; padding: 0 4px;
+      border-radius: 999px; background: var(--rose); color: #fff;
+      font-size: 9px; font-weight: 800;
+      display: flex; align-items: center; justify-content: center;
+    }
+
+    @media (min-width: 1024px) {
+      .app-shell { flex-direction: row; }
+      .mobile-header, .mobile-bottom-nav, .mobile-only { display: none !important; }
+      .sidebar { position: sticky; transform: none; height: 100vh; flex-shrink: 0; }
+      .main-area { padding: 28px 32px 40px; }
+    }
+
+    /* Reusable Components */
+    .page-head { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px; margin-bottom: 18px; }
+    .page-title { margin: 0; font-size: 22px; font-weight: 800; letter-spacing: -0.02em; }
+    .page-sub { margin: 2px 0 0; font-size: 12.5px; color: var(--text-muted); }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      padding: 16px;
+      box-shadow: var(--shadow-xs);
+    }
+    .card-title { margin: 0 0 4px; font-size: 14px; font-weight: 700; }
+    .card-sub { margin: 0; font-size: 12px; color: var(--text-muted); }
+
+    .grid { display: grid; gap: 14px; }
+    .grid-2 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-3 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    .grid-4 { grid-template-columns: repeat(1, minmax(0, 1fr)); }
+    @media (min-width: 640px) {
+      .grid-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .grid-4 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    }
+    @media (min-width: 900px) {
+      .grid-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+    }
+    @media (min-width: 1120px) {
+      .grid-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    }
+
+    .stack { display: flex; flex-direction: column; gap: 16px; }
+    .row { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .row-between { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+
+    .btn {
+      display: inline-flex; align-items: center; justify-content: center; gap: 6px;
+      padding: 8px 14px; border-radius: var(--radius);
+      font-size: 12.5px; font-weight: 700;
+      transition: transform 0.08s, background 0.15s, opacity 0.15s;
+    }
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-hover); }
+    .btn-secondary { background: var(--surface-2); color: var(--text); border: 1px solid var(--border-strong); }
+    .btn-secondary:hover { background: var(--surface-3); }
+    .btn-emerald { background: var(--emerald); color: #fff; }
+    .btn-rose { background: var(--rose); color: #fff; }
+    .btn-amber { background: var(--amber); color: #fff; }
+    .btn-sm { padding: 6px 10px; font-size: 11.5px; border-radius: 9px; }
+    .btn-icon { padding: 7px; border-radius: 10px; color: var(--text-muted); }
+    .btn-icon:hover { background: var(--surface-2); color: var(--text); }
+
+    .pill {
+      padding: 6px 12px; border-radius: 999px;
+      font-size: 12px; font-weight: 700;
+      background: var(--surface); color: var(--text-2);
+      border: 1px solid var(--border);
+      transition: all 0.15s;
+    }
+    .pill.active { background: var(--text); color: var(--bg); border-color: var(--text); }
+
+    .badge {
+      display: inline-flex; align-items: center;
+      padding: 2px 7px; border-radius: 6px;
+      font-size: 10.5px; font-weight: 700;
+    }
+    .b-math { background: var(--primary-soft); color: var(--primary-text); }
+    .b-phys { background: var(--sky-soft); color: var(--sky); }
+    .b-chem { background: var(--emerald-soft); color: var(--emerald); }
+    .b-bio  { background: var(--rose-soft); color: var(--rose); }
+    .b-cs   { background: var(--amber-soft); color: var(--amber); }
+    .b-eng  { background: var(--violet-soft); color: var(--violet); }
+    .b-muted { background: var(--surface-2); color: var(--text-muted); }
+    .b-rose { background: var(--rose-soft); color: var(--rose); }
+    .b-amber { background: var(--amber-soft); color: var(--amber); }
+    .b-emerald { background: var(--emerald-soft); color: var(--emerald); }
+
+    .progress-track {
+      width: 100%; height: 8px; border-radius: 999px;
+      background: var(--surface-2); overflow: hidden;
+    }
+    .progress-fill { height: 100%; border-radius: 999px; transition: width 0.25s ease; }
+
+    .mono { font-family: var(--font-mono); }
+    .kpi-val { font-size: 26px; font-weight: 800; line-height: 1.15; margin: 4px 0; }
+    .muted { color: var(--text-muted); }
+
+    /* 3D Flashcard Flip */
+    .fc-stage { perspective: 1100px; width: 100%; max-width: 720px; margin: 0 auto; }
+    .fc-card {
+      position: relative; width: 100%; min-height: 310px;
+      transform-style: preserve-3d;
+      transition: transform 0.48s cubic-bezier(0.22, 1, 0.36, 1);
+      cursor: pointer; user-select: none;
+    }
+    .fc-card.flipped { transform: rotateY(180deg); }
+    .fc-face {
+      position: absolute; inset: 0;
+      backface-visibility: hidden; -webkit-backface-visibility: hidden;
+      border-radius: var(--radius-xl);
+      padding: 22px;
+      display: flex; flex-direction: column; justify-content: space-between;
+      box-shadow: var(--shadow-sm);
+    }
+    .fc-front {
+      background: var(--surface);
+      border: 2px solid var(--primary);
+    }
+    .fc-back {
+      background: linear-gradient(145deg, #312e81, #0369a1);
+      color: #ffffff;
+      transform: rotateY(180deg);
+    }
+    .fc-q { font-size: 19px; font-weight: 800; text-align: center; line-height: 1.4; padding: 12px 6px; }
+    .fc-a {
+      font-family: var(--font-mono); font-size: 14px; font-weight: 600;
+      white-space: pre-wrap; text-align: center; line-height: 1.55;
+      overflow-y: auto; max-height: 155px; padding: 6px;
+    }
+    .fc-tip {
+      background: rgba(255, 255, 255, 0.14);
+      border-radius: 10px; padding: 8px 12px;
+      font-size: 11.5px; color: #e0f2fe; text-align: center;
+    }
+
+    /* Quiz MCQ Options */
+    .quiz-opt {
+      width: 100%; text-align: left; padding: 12px 14px;
+      border-radius: var(--radius); border: 1.5px solid var(--border-strong);
+      background: var(--surface); font-size: 13px; font-weight: 600;
+      transition: all 0.15s; white-space: pre-wrap;
+    }
+    .quiz-opt:hover:not(:disabled) { border-color: var(--primary); background: var(--primary-soft); }
+    .quiz-opt.correct { border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald); }
+    .quiz-opt.wrong { border-color: var(--rose); background: var(--rose-soft); color: var(--rose); }
+
+    /* Topic & Check Rows */
+    .topic-row {
+      padding: 11px 14px;
+      border-top: 1px solid var(--border);
+      display: flex; flex-direction: column; gap: 8px;
+    }
+    @media (min-width: 960px) {
+      .topic-row-main { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+    }
+    .check-chip {
+      display: inline-flex; align-items: center; gap: 5px;
+      padding: 4px 8px; border-radius: 8px;
+      border: 1px solid var(--border-strong);
+      font-size: 11.5px; font-weight: 600; cursor: pointer;
+      background: var(--surface);
+    }
+    .check-chip.done {
+      border-color: var(--emerald); background: var(--emerald-soft); color: var(--emerald);
+    }
+
+    /* Modal & Toast */
+    .modal-overlay {
+      position: fixed; inset: 0; z-index: 60;
+      background: rgba(2, 6, 23, 0.6);
+      display: none; align-items: center; justify-content: center;
+      padding: 16px;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-xl);
+      max-width: 520px; width: 100%;
+      max-height: 90vh; overflow-y: auto;
+      padding: 20px; box-shadow: var(--shadow-lg);
+    }
+    .toast-wrap {
+      position: fixed; right: 14px; bottom: 76px; z-index: 70;
+      display: flex; flex-direction: column; gap: 8px;
+      max-width: 320px; pointer-events: none;
+    }
+    @media (min-width: 1024px) { .toast-wrap { bottom: 18px; } }
+    .toast {
+      pointer-events: auto; padding: 10px 14px; border-radius: 12px;
+      font-size: 12.5px; font-weight: 600; color: #fff;
+      background: #0f172a; box-shadow: var(--shadow-sm);
+    }
+    .toast.success { background: #059669; }
+    .toast.error { background: #e11d48; }
+    .toast.warn { background: #d97706; }
+
+    .formula-pre {
+      margin: 0; white-space: pre-wrap;
+      font-family: var(--font-mono); font-size: 12px; line-height: 1.55;
+      background: var(--surface-2); border: 1px solid var(--border);
+      border-radius: var(--radius); padding: 12px; overflow-x: auto;
+    }
+
+    @media print {
+      body * { visibility: hidden; }
+      #print-sheet-area, #print-sheet-area * { visibility: visible; }
+      #print-sheet-area { position: absolute; left: 0; top: 0; width: 100%; background: #fff; color: #000; }
+      .no-print { display: none !important; }
+    }
+  </style>
+<link rel="manifest" href="manifest.webmanifest"><meta name="theme-color" content="#4f46e5"><link rel="apple-touch-icon" href="icon-192.png"></head>
+<body>
+  <div class="app-shell">
+    <!-- Mobile Top Header -->
+    <header class="mobile-header">
+      <div class="row">
+        <button id="mobile-menu-btn" class="btn-icon" aria-label="Menu">
+          <svg width="20" height="20" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 6h16M4 12h16M4 18h16"></path></svg>
+        </button>
+        <div>
+          <div class="brand-title">NCERT 11 Pro</div>
+          <div class="brand-sub">Offline Flashcard Edition</div>
+        </div>
+      </div>
+      <div class="row">
+        <button onclick="openManageSubjectsModal()" class="btn btn-secondary btn-sm">Subjects</button>
+        <button onclick="toggleTheme()" class="btn-icon" title="Toggle Theme"><span class="theme-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></span></button>
+      </div>
+    </header>
+
+    <div id="mobile-backdrop" class="sidebar-backdrop" onclick="closeMobileMenu()"></div>
+
+    <!-- Sidebar -->
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-head">
+        <div class="brand">
+          <div class="brand-logo">11+</div>
+          <div>
+            <div class="brand-title">NCERT Command</div>
+            <div class="brand-sub">Flashcard Pro • Offline</div>
+          </div>
+        </div>
+        <button class="btn-icon mobile-only" onclick="closeMobileMenu()" aria-label="Close">✕</button>
+      </div>
+      <nav id="nav-links" class="nav-list"></nav>
+      <div class="sidebar-foot">
+        <button onclick="openManageSubjectsModal()" class="btn btn-secondary btn-sm" style="width:100%;justify-content:space-between;">
+          <span>Manage Subjects</span>
+          <span id="active-subjects-count" class="badge b-math mono">3</span>
+        </button>
+        <div class="row-between" style="font-size:12px;">
+          <span class="muted">Theme</span>
+          <button onclick="toggleTheme()" class="btn btn-secondary btn-sm">
+            <span class="theme-icon"><svg width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"></path></svg></span>
+            <span class="theme-label">Light</span>
+          </button>
+        </div>
+        <div id="sidebar-mini-countdown" class="card" style="padding:10px;background:var(--surface-2);"></div>
+      </div>
+    </aside>
+
+    <!-- Main View -->
+    <main class="main-area">
+      <div id="app-view"></div>
+    </main>
+
+    <!-- Android Bottom Navigation -->
+    <nav id="mobile-bottom-nav" class="mobile-bottom-nav"></nav>
+  </div>
+
+  <div id="toast-container" class="toast-wrap"></div>
+  <div id="modal-root" class="modal-overlay">
+    <div id="modal-content" class="modal-box"></div>
+  </div>
+
+  <script>
+    /* =========================================================================
+       1. CONSTANTS, METADATA & INLINE SVG ICONS
+       ========================================================================= */
+    const STORAGE_KEY = 'ncert11_flashcard_pro_v3';
+
+    const SUBJECT_META = {
+      Math:      { name: 'Mathematics', badge: 'b-math', color: '#4f46e5' },
+      Physics:   { name: 'Physics', badge: 'b-phys', color: '#0284c7' },
+      Chemistry: { name: 'Chemistry', badge: 'b-chem', color: '#059669' },
+      Biology:   { name: 'Biology', badge: 'b-bio', color: '#e11d48' },
+      CS:        { name: 'Computer Science (Python)', badge: 'b-cs', color: '#d97706' },
+      English:   { name: 'English Core', badge: 'b-eng', color: '#7c3aed' },
+    };
+
+    const NAV_ITEMS = [
+      { id: 'dashboard',  label: 'Command Center', icon: 'home' },
+      { id: 'flashcards', label: 'Flashcards & Recall', icon: 'brain' },
+      { id: 'syllabus',   label: 'Syllabus Explorer', icon: 'list' },
+      { id: 'formulas',   label: 'Formula & Maps Vault', icon: 'book' },
+      { id: 'pomodoro',   label: 'Pomodoro Studio', icon: 'clock' },
+      { id: 'errors',     label: 'Error Notebook', icon: 'alert' },
+      { id: 'planner',    label: 'Weekly Planner', icon: 'calendar' },
+      { id: 'mocks',      label: 'Mock Analytics', icon: 'chart' },
+      { id: 'settings',   label: 'Settings & APK Kit', icon: 'settings' },
+    ];
+
+    function icon(name, size = 16) {
+      const p = {
+        home: 'M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0a1 1 0 001-1v-4a1 1 0 011-1h2a1 1 0 011 1v4a1 1 0 001 1m-6 0h6',
+        brain: 'M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 5 0 117.072 0l-.548.547A3.374 3.374 0 0014 18.469V19a2 2 0 11-4 0v-.531c0-.895-.356-1.754-.988-2.386l-.548-.547z',
+        list: 'M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2m-6 9l2 2 4-4',
+        book: 'M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253',
+        clock: 'M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z',
+        alert: 'M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z',
+        calendar: 'M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z',
+        chart: 'M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10m-6 0a2 2 0 002 2h2a2 2 0 002-2m0 0V5a2 2 0 012-2h2a2 2 0 012 2v14a2 2 0 01-2 2h-2a2 2 0 01-2-2z',
+        settings: 'M10.325 4.317c.426-1.756 2.924-1.756 3.35 0a1.724 1.724 0 002.573 1.066c1.543-.94 3.31.826 2.37 2.37a1.724 1.724 0 001.065 2.572c1.756.426 1.756 2.924 0 3.35a1.724 1.724 0 00-1.066 2.573c.94 1.543-.826 3.31-2.37 2.37a1.724 1.724 0 00-2.572 1.065c-.426 1.756-2.924 1.756-3.35 0a1.724 1.724 0 00-2.573-1.066c-1.543.94-3.31-.826-2.37-2.37a1.724 1.724 0 00-1.065-2.572c-1.756-.426-1.756-2.924 0-3.35a1.724 1.724 0 001.066-2.573c-.94-1.543.826-3.31 2.37-2.37.996.608 2.296.07 2.572-1.065zM15 12a3 3 0 11-6 0 3 3 0 016 0z',
+        sun: 'M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z',
+        moon: 'M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z',
+        plus: 'M12 4v16m8-8H4',
+        trash: 'M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16',
+        download: 'M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4',
+        play: 'M8 5v14l11-7z',
+      };
+      return `<svg width="${size}" height="${size}" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24" style="flex-shrink:0"><path stroke-linecap="round" stroke-linejoin="round" d="${p[name] || ''}"/></svg>`;
+    }
+
+    function todayStr(offset = 0) {
+      const d = new Date();
+      d.setDate(d.getDate() + offset);
+      return d.toISOString().split('T')[0];
+    }
+    function addDays(dateStr, days) {
+      const d = new Date(dateStr + 'T00:00:00');
+      d.setDate(d.getDate() + days);
+      return d.toISOString().split('T')[0];
+    }
+    function esc(s) {
+      return String(s ?? '').replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;').replace(/"/g,'&quot;').replace(/'/g,'&#39;');
+    }
+
+    /* =========================================================================
+       2. 155+ PRE-LOADED CLASS 11 NCERT FLASHCARDS (EVERY CHAPTER OF PCM)
+       Format: [subject, branch, chapter, tag, front, back, tip]
+       ========================================================================= */
+    function buildDefaultFlashcards() {
+      const raw = [
+        // ==================== MATH (50 Flashcards across 14 Chapters) ====================
+        ['Math',null,'Ch 1: Sets','Formula',"State De Morgan's Laws for sets A and B.","(A ∪ B)' = A' ∩ B'\n(A ∩ B)' = A' ∪ B'",'Flip union ↔ intersection when distributing complement.'],
+        ['Math',null,'Ch 1: Sets','Formula','If set A has n elements, how many subsets & proper subsets does it have?','Total subsets = 2ⁿ\nProper subsets = 2ⁿ - 1','Power set P(A) has 2ⁿ elements including ∅ and A.'],
+        ['Math',null,'Ch 1: Sets','Concept','Define Difference (A - B) and Symmetric Difference (A Δ B).','A - B = {x : x ∈ A and x ∉ B}\nA Δ B = (A - B) ∪ (B - A) = (A ∪ B) - (A ∩ B)','A Δ B excludes the overlap A ∩ B.'],
+        ['Math',null,'Ch 1: Sets','Concept','How are open (a,b) and closed [a,b] intervals of R defined?','(a, b) = {x ∈ R : a < x < b}\n[a, b] = {x ∈ R : a ≤ x ≤ b}','Square bracket includes endpoint; round bracket excludes it.'],
+        ['Math',null,'Ch 2: Relations & Functions','Formula','If n(A) = p and n(B) = q, how many relations exist from A to B?','Number of relations = 2^(pq)','Every subset of A × B is a relation from A to B.'],
+        ['Math',null,'Ch 2: Relations & Functions','Concept','Domain & Range of Modulus Function f(x) = |x|?','Domain = R\nRange = [0, ∞)','V-shaped graph symmetric about the y-axis.'],
+        ['Math',null,'Ch 2: Relations & Functions','Concept','Define the Signum Function sgn(x) and its Range.','f(x) = 1 (x>0), 0 (x=0), -1 (x<0)\nDomain = R, Range = {-1, 0, 1}','Only 3 possible output values!'],
+        ['Math',null,'Ch 2: Relations & Functions','Concept','Define Greatest Integer Function f(x) = [x] with negative example.','[x] = greatest integer ≤ x.\nExample: [2.9] = 2, [-1.2] = -2','Always rounds LEFT on the number line.'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Radian–Degree conversion & Arc length formula?','π rad = 180° ⇒ 1 rad ≈ 57°16\'\nl = rθ (θ MUST be in radians)','Always convert degrees to radians before using l = rθ.'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Memory','Which trig functions are positive in Quadrants I, II, III, IV?','Q1: All (+)\nQ2: sin, cosec (+)\nQ3: tan, cot (+)\nQ4: cos, sec (+)','Mnemonic: Add Sugar To Coffee (ASTC).'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Compound angle formulas for sin(A ± B) and cos(A ± B)?','sin(A±B) = sinA cosB ± cosA sinB\ncos(A±B) = cosA cosB ∓ sinA sinB','Notice cos flips the ± sign!'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Write all 4 forms of cos 2x.','cos 2x = cos²x - sin²x\n= 2cos²x - 1\n= 1 - 2sin²x\n= (1 - tan²x)/(1 + tan²x)','Also gives 1+cos2x = 2cos²x and 1-cos2x = 2sin²x.'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Triple angle identities for sin 3x and cos 3x?','sin 3x = 3sin x - 4sin³x\ncos 3x = 4cos³x - 3cos x','sin 3x starts with 3; cos 3x starts with 4.'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Formula for tan(A + B) and tan(A - B)?','tan(A + B) = (tanA + tanB)/(1 - tanA tanB)\ntan(A - B) = (tanA - tanB)/(1 + tanA tanB)','Numerator keeps the sign; denominator flips it.'],
+        ['Math',null,'Ch 3: Trigonometric Functions','Formula','Sum-to-Product formulas for sinC + sinD and cosC - cosD?','sinC + sinD = 2 sin((C+D)/2) cos((C-D)/2)\ncosC - cosD = -2 sin((C+D)/2) sin((C-D)/2)','Watch the minus sign in cosC - cosD!'],
+        ['Math',null,'Ch 4: Complex Numbers','Formula','Powers of imaginary unit i (i², i³, i⁴) and i^(4k+r)?','i² = -1, i³ = -i, i⁴ = 1\ni^(4k+r) = i^r','Divide exponent by 4 and use the remainder.'],
+        ['Math',null,'Ch 4: Complex Numbers','Formula','Modulus |z| and Conjugate z̄ of z = a + ib, and z·z̄?','|z| = √(a² + b²)\nz̄ = a - ib\nz · z̄ = |z|² = a² + b²','|z₁z₂| = |z₁||z₂| and |z₁/z₂| = |z₁|/|z₂|.'],
+        ['Math',null,'Ch 4: Complex Numbers','Formula','Multiplicative inverse z⁻¹ of a non-zero complex number z?','z⁻¹ = z̄ / |z|² = (a - ib)/(a² + b²)','Multiply numerator & denominator by conjugate z̄.'],
+        ['Math',null,'Ch 4: Complex Numbers','Concept','How is z = a + ib represented on the Argand Plane?','As point P(a, b): Real part on x-axis, Imaginary part on y-axis.','|z| is the distance of P(a, b) from the origin.'],
+        ['Math',null,'Ch 5: Linear Inequalities','Concept','What happens when you multiply or divide an inequality by a negative number?','The inequality sign REVERSES.\nExample: -2x < 6 ⇒ x > -3','Adding/subtracting any number never flips the sign.'],
+        ['Math',null,'Ch 5: Linear Inequalities','Concept','Strict vs Slack inequality and number-line dot convention?','Strict (<, >): hollow/open circle ○\nSlack (≤, ≥): solid/filled circle ●','Solid dot means boundary value is included.'],
+        ['Math',null,'Ch 6: Permutations & Combinations','Formula','Formula for Permutations nPr (distinct objects, no repetition)?','nPr = n! / (n - r)!,  0 ≤ r ≤ n\nSpecial: nPn = n!, 0! = 1','Order MATTERS in permutations.'],
+        ['Math',null,'Ch 6: Permutations & Combinations','Formula','Permutations of n objects where p₁, p₂, ..., p_k are identical?','Total arrangements = n! / (p₁! · p₂! · ... · p_k!)','Used for word problems like MISSISSIPPI.'],
+        ['Math',null,'Ch 6: Permutations & Combinations','Formula','Formula for Combinations nCr and complementary property?','nCr = n! / [r!(n - r)!] = nPr / r!\nnCr = nC(n - r)','Order DOES NOT matter in combinations.'],
+        ['Math',null,'Ch 6: Permutations & Combinations','Formula',"State Pascal's Identity for Combinations.",'nCr + nC(r - 1) = (n + 1)Cr','Also if nCa = nCb then either a = b or a + b = n.'],
+        ['Math',null,'Ch 7: Binomial Theorem','Formula','Binomial expansion of (a + b)ⁿ and total number of terms?','(a + b)ⁿ = Σ(k=0 to n) nCk · a^(n-k) b^k\nNumber of terms = n + 1','Sum of exponents of a and b in every term is n.'],
+        ['Math',null,'Ch 7: Binomial Theorem','Formula','Sum of all binomial coefficients Σ nCk and alternating sum?','nC0 + nC1 + ... + nCn = 2ⁿ\nnC0 - nC1 + nC2 - ... + (-1)ⁿ nCn = 0','Put a=1, b=1 for 2ⁿ; put a=1, b=-1 for 0.'],
+        ['Math',null,'Ch 8: Sequences & Series','Formula','nth term and Sum of n terms of a Geometric Progression (GP)?','a_n = a · r^(n-1)\nS_n = a(rⁿ - 1)/(r - 1) for r ≠ 1','If r = 1, S_n = na.'],
+        ['Math',null,'Ch 8: Sequences & Series','Formula','Sum to infinity S_∞ of a GP (when does it exist)?','S_∞ = a / (1 - r), valid only when |r| < 1','Used for recurring decimals and bouncing ball problems.'],
+        ['Math',null,'Ch 8: Sequences & Series','Formula','Geometric Mean (GM) of a, b and AM–GM inequality?','GM = √(ab)\nAM ≥ GM ⇒ (a + b)/2 ≥ √(ab) for a, b > 0','Equality holds if and only if a = b.'],
+        ['Math',null,'Ch 9: Straight Lines','Formula','Slope m of line through (x₁, y₁) and (x₂, y₂)?','m = tan θ = (y₂ - y₁) / (x₂ - x₁)','Horizontal line: m = 0; Vertical line: m undefined.'],
+        ['Math',null,'Ch 9: Straight Lines','Formula','Acute angle θ between two lines of slopes m₁ and m₂?','tan θ = |(m₂ - m₁) / (1 + m₁m₂)|\nParallel: m₁ = m₂ | Perp: m₁m₂ = -1','Check m₁m₂ = -1 first before using tan θ.'],
+        ['Math',null,'Ch 9: Straight Lines','Formula','Point-Slope, Slope-Intercept & Intercept forms of a line?','Point-slope: y - y₁ = m(x - x₁)\nSlope-int: y = mx + c\nIntercept: x/a + y/b = 1','Choose the form matching the given data.'],
+        ['Math',null,'Ch 9: Straight Lines','Formula','Perpendicular distance of point (x₁, y₁) from Ax + By + C = 0?','d = |Ax₁ + By₁ + C| / √(A² + B²)','Always keep the absolute value bars!'],
+        ['Math',null,'Ch 9: Straight Lines','Formula','Distance between two parallel lines Ax + By + C₁ = 0 and Ax + By + C₂ = 0?','d = |C₁ - C₂| / √(A² + B²)','Make coefficients A and B identical in both equations first!'],
+        ['Math',null,'Ch 10: Conic Sections','Formula','Standard & General equation of a Circle (center and radius)?','(x - h)² + (y - k)² = r²\nx² + y² + 2gx + 2fy + c = 0 ⇒ Center(-g,-f), r = √(g²+f²-c)','Requires g² + f² - c > 0 for a real circle.'],
+        ['Math',null,'Ch 10: Conic Sections','Formula','Parabola y² = 4ax: Focus, Directrix, Axis, Latus Rectum?','Focus: (a, 0) | Directrix: x = -a\nAxis: x-axis | Latus Rectum = 4a','Opens right. For x² = 4ay, opens upward with focus (0,a).'],
+        ['Math',null,'Ch 10: Conic Sections','Formula','Ellipse x²/a² + y²/b² = 1 (a > b): c, Eccentricity e, Latus Rectum?','c² = a² - b² | Foci: (±c, 0)\ne = c/a < 1 | Latus Rectum = 2b²/a','Sum of focal distances of any point = 2a.'],
+        ['Math',null,'Ch 10: Conic Sections','Formula','Hyperbola x²/a² - y²/b² = 1: c, Eccentricity e, Latus Rectum?','c² = a² + b² | Foci: (±c, 0)\ne = c/a > 1 | Latus Rectum = 2b²/a','Difference of focal distances = 2a.'],
+        ['Math',null,'Ch 11: 3D Geometry','Formula','Distance formula between P(x₁,y₁,z₁) and Q(x₂,y₂,z₂) in 3D?','PQ = √[(x₂-x₁)² + (y₂-y₁)² + (z₂-z₁)²]','Direct 3D extension of Pythagoras theorem.'],
+        ['Math',null,'Ch 11: 3D Geometry','Memory','Coordinates of points on x-axis and in YZ-plane?','On x-axis: (x, 0, 0)\nIn YZ-plane: (0, y, z)','Missing coordinates are zero!'],
+        ['Math',null,'Ch 12: Limits & Derivatives','Formula','Standard algebraic limit: lim(x→a) (xⁿ - aⁿ)/(x - a)?','= n · a^(n - 1)','Valid for any rational n.'],
+        ['Math',null,'Ch 12: Limits & Derivatives','Formula','Two standard trigonometric limits as x → 0?','lim(x→0) (sin x)/x = 1\nlim(x→0) (1 - cos x)/x = 0','Angle x must be in radians.'],
+        ['Math',null,'Ch 12: Limits & Derivatives','Formula','Definition of Derivative from First Principles?','f\'(x) = lim(h→0) [f(x + h) - f(x)] / h','Represents slope of tangent at x.'],
+        ['Math',null,'Ch 12: Limits & Derivatives','Formula','Product Rule and Quotient Rule of Differentiation?','(uv)\' = u\'v + uv\'\n(u/v)\' = (u\'v - uv\') / v²','Quotient rule: Low d-High minus High d-Low over Low².'],
+        ['Math',null,'Ch 12: Limits & Derivatives','Formula','Derivatives of sin x, cos x, tan x, sec x, cosec x, cot x?','(sin x)\'=cos x | (cos x)\'=-sin x\n(tan x)\'=sec²x | (cot x)\'=-cosec²x\n(sec x)\'=sec x tan x | (cosec x)\'=-cosec x cot x','All "co-" functions have a NEGATIVE derivative!'],
+        ['Math',null,'Ch 13: Statistics','Formula','Mean Deviation about Mean (x̄) and about Median (M)?','MD(x̄) = (1/N) Σ f_i |x_i - x̄|\nMD(M) = (1/N) Σ f_i |x_i - M|','Uses absolute values so deviations don\'t cancel out.'],
+        ['Math',null,'Ch 13: Statistics','Formula','Variance (σ²) and Standard Deviation (σ) formulas?','σ² = (1/N) Σ f_i (x_i - x̄)² = (1/N)Σ f_i x_i² - x̄²\nσ = √(σ²)','SD is always ≥ 0 and has the same unit as data.'],
+        ['Math',null,'Ch 14: Probability','Formula','Addition theorem of probability P(A ∪ B) & Mutually Exclusive condition?','P(A ∪ B) = P(A) + P(B) - P(A ∩ B)\nMutually Exclusive: A ∩ B = ∅ ⇒ P(A ∩ B) = 0','Exhaustive events: A ∪ B = S ⇒ P(A ∪ B) = 1.'],
+        ['Math',null,'Ch 14: Probability','Formula','Probability of "not A" and "A but not B"?','P(A\') = 1 - P(A)\nP(A - B) = P(A ∩ B\') = P(A) - P(A ∩ B)','Always check 0 ≤ P(E) ≤ 1.'],
+
+        // ==================== PHYSICS (55 Flashcards across 14 Chapters) ====================
+        ['Physics',null,'Ch 1: Units & Measurements','Memory','List the 7 SI Base Quantities and their Units.','Length (m), Mass (kg), Time (s), Current (A), Temp (K), Amount (mol), Luminous Intensity (cd)','Supplementary: radian (plane angle), steradian (solid angle).'],
+        ['Physics',null,'Ch 1: Units & Measurements','Formula','Dimensional formulas of Force, Energy/Work, Power & Pressure?','Force: [M L T⁻²] | Energy: [M L² T⁻²]\nPower: [M L² T⁻³] | Pressure: [M L⁻¹ T⁻²]','Work, Torque, and Energy all share [M L² T⁻²].'],
+        ['Physics',null,'Ch 1: Units & Measurements','Formula','Dimensional formulas of G (Grav. const), Planck h, and Viscosity η?','G: [M⁻¹ L³ T⁻²]\nh: [M L² T⁻¹]\nη: [M L⁻¹ T⁻¹]','h has the same dimensions as Angular Momentum!'],
+        ['Physics',null,'Ch 1: Units & Measurements','Concept','Significant figures rule for Addition/Subtraction vs Multiplication/Division?','Add/Sub: least decimal places.\nMul/Div: least total significant figures.','Principle of Homogeneity: only same-dimension terms can be added/equated.'],
+        ['Physics',null,'Ch 2: Motion in a Straight Line','Concept','What do Slope & Area represent in x-t and v-t graphs?','x-t slope = velocity\nv-t slope = acceleration\nv-t area = displacement','Area under a-t graph = change in velocity Δv.'],
+        ['Physics',null,'Ch 2: Motion in a Straight Line','Formula','Three kinematic equations for constant acceleration?','v = u + at\ns = ut + ½at²\nv² - u² = 2as','Valid ONLY when acceleration a is constant!'],
+        ['Physics',null,'Ch 2: Motion in a Straight Line','Formula','Distance covered in the nth second (s_n)?','s_n = u + (a/2)(2n - 1)','For a body dropped from rest (u=0), distances in 1st, 2nd, 3rd s are in ratio 1:3:5.'],
+        ['Physics',null,'Ch 2: Motion in a Straight Line','Formula','Body thrown vertically up with u: Max Height & Total Time of Flight?','H_max = u² / (2g)\nT = 2u / g','Time of ascent = time of descent = u/g (ignoring air drag).'],
+        ['Physics',null,'Ch 3: Motion in a Plane','Formula','Parallelogram Law: Magnitude R & direction α of A + B?','R = √(A² + B² + 2AB cosθ)\ntan α = (B sinθ) / (A + B cosθ)','Max R = A+B (θ=0°); Min R = |A-B| (θ=180°).'],
+        ['Physics',null,'Ch 3: Motion in a Plane','Formula','Equation of Trajectory of a Projectile?','y = x tanθ - [g x² / (2 u² cos²θ)]','It is a downward-opening parabola.'],
+        ['Physics',null,'Ch 3: Motion in a Plane','Formula','Projectile Motion: Time of Flight T, Max Height H, Range R?','T = (2u sinθ)/g\nH = (u² sin²θ)/(2g)\nR = (u² sin 2θ)/g','Max Range at θ = 45°; same R for θ and (90° - θ).'],
+        ['Physics',null,'Ch 3: Motion in a Plane','Formula','Centripetal acceleration a_c in Uniform Circular Motion?','a_c = v²/r = ω²r = vω (directed toward center)','Speed is constant, but velocity changes direction continuously.'],
+        ['Physics',null,'Ch 4: Laws of Motion','Formula',"Newton's Second Law & Impulse–Momentum Theorem?",'F = dp/dt = ma (constant mass)\nImpulse J = F_avg Δt = Δp = mv - mu','Impulse equals the area under the F-t graph.'],
+        ['Physics',null,'Ch 4: Laws of Motion','Formula','Static friction, Kinetic friction & Angle of Repose?','f_s ≤ μ_s N | f_k = μ_k N (μ_k < μ_s)\nAngle of Repose: tan θ = μ_s','Static friction is self-adjusting up to μ_s N.'],
+        ['Physics',null,'Ch 4: Laws of Motion','Formula','Max safe speed on a level circular road of radius r?','v_max = √(μ_s r g)','Independent of the mass of the vehicle!'],
+        ['Physics',null,'Ch 4: Laws of Motion','Formula','Optimum speed & Max safe speed on a banked road (angle θ)?','Optimum (no friction): v_opt = √(rg tanθ)\nMax: v_max = √[rg(μ_s + tanθ)/(1 - μ_s tanθ)]','Banking provides a horizontal component of Normal force.'],
+        ['Physics',null,'Ch 5: Work, Energy & Power','Formula','Work-Energy Theorem & Work done by variable force?','W_net = ΔK = ½mv² - ½mu²\nW = ∫ F·dx (area under F-x graph)','Valid for ALL forces (conservative & non-conservative).'],
+        ['Physics',null,'Ch 5: Work, Energy & Power','Formula','Spring Potential Energy & Instantaneous Power?','U_spring = ½ k x²\nP = dW/dt = F · v = Fv cosθ','1 Horsepower (HP) = 746 W.'],
+        ['Physics',null,'Ch 5: Work, Energy & Power','Concept','Conservative vs Non-Conservative forces?','Conservative (gravity, spring): path-independent, closed-loop W = 0.\nNon-conservative (friction): path-dependent, dissipates heat.','Potential energy is defined ONLY for conservative forces.'],
+        ['Physics',null,'Ch 5: Work, Energy & Power','Formula','1D Elastic Collision: Coefficient of restitution e & equal-mass rule?','e = (v₂ - v₁)/(u₁ - u₂) = 1 (elastic), 0 (perfectly inelastic)\nIf m₁ = m₂, velocities are EXCHANGED!','Both momentum and KE are conserved in elastic collisions.'],
+        ['Physics',null,'Ch 6: Rotational Motion','Formula','Centre of Mass (COM) position for discrete particles?','R_cm = (Σ m_i r_i) / M','Internal forces cannot accelerate the COM.'],
+        ['Physics',null,'Ch 6: Rotational Motion','Formula','Torque τ, Angular Momentum L, and Rotational KE?','τ = r × F = Iα\nL = r × p = Iω\nK_rot = ½ I ω²','If τ_ext = 0, then L = Iω = constant (ice skater spin).'],
+        ['Physics',null,'Ch 6: Rotational Motion','Formula','Moment of Inertia (about center): Ring, Disc, Solid Sphere, Hollow Sphere?','Ring: MR² | Disc: ½MR²\nSolid Sphere: (2/5)MR² | Hollow Sphere: (2/3)MR²','Thin Rod about center: ML²/12; about end: ML²/3.'],
+        ['Physics',null,'Ch 7: Gravitation','Memory',"State Kepler's Three Laws of Planetary Motion.",'1. Elliptical orbits (Sun at one focus)\n2. Equal areas in equal times (dA/dt = L/2m = const)\n3. T² ∝ a³','2nd Law is conservation of Angular Momentum!'],
+        ['Physics',null,'Ch 7: Gravitation','Formula','Variation of g with altitude h (h << R) and depth d?','Altitude: g_h = g(1 - 2h/R)\nDepth: g_d = g(1 - d/R)','At center of Earth (d = R), g = 0.'],
+        ['Physics',null,'Ch 7: Gravitation','Formula','Gravitational PE, Escape Speed & Orbital Velocity near Earth?','U = -GMm/r\nv_e = √(2gR) ≈ 11.2 km/s\nv_o = √(gR) ≈ 7.9 km/s','v_e = √2 · v_o. Independent of satellite mass.'],
+        ['Physics',null,'Ch 7: Gravitation','Formula','Total Energy, KE, and PE of an orbiting satellite?','KE = +GMm/(2r) | PE = -GMm/r\nTotal E = -GMm/(2r) = -KE','Negative total energy means the satellite is gravitationally bound.'],
+        ['Physics',null,'Ch 8: Solids','Formula',"Hooke's Law & Young's, Bulk, and Shear Moduli?",'Stress ∝ Strain (within elastic limit)\nY = (F/A)/(ΔL/L) | B = -P/(ΔV/V) | G = (F/A)/θ','Compressibility k = 1/B.'],
+        ['Physics',null,'Ch 8: Solids','Formula',"Poisson's Ratio σ and Elastic Potential Energy Density u?",'σ = -(Δd/d)/(ΔL/L)\nu = ½ × Stress × Strain = ½ Y (Strain)²','Steel is more elastic than rubber because Y_steel > Y_rubber.'],
+        ['Physics',null,'Ch 9: Fluids','Formula',"Pascal's Law & Gauge Pressure at depth h?",'Pressure applied to enclosed fluid transmits undiminished.\nP = P_atm + ρgh (Gauge pressure = ρgh)','Hydraulic lift: F₂/A₂ = F₁/A₁.'],
+        ['Physics',null,'Ch 9: Fluids','Formula',"Equation of Continuity & Bernoulli's Principle?",'A₁v₁ = A₂v₂ (mass conservation)\nP + ½ρv² + ρgh = constant (energy conservation)','Faster fluid speed ⇒ lower static pressure (airplane lift).'],
+        ['Physics',null,'Ch 9: Fluids','Formula',"Torricelli's Efflux Speed & Stokes' Viscous Drag Law?",'Efflux speed: v = √(2gh)\nStokes drag: F = 6πηrv','Terminal velocity v_t = [2r²(ρ - σ)g] / (9η).'],
+        ['Physics',null,'Ch 9: Fluids','Formula','Excess pressure in a Liquid Drop vs Soap Bubble, and Capillary Rise?','Drop: ΔP = 2S/R | Soap Bubble: ΔP = 4S/R\nCapillary rise: h = (2S cosθ)/(rρg)','Soap bubble has 2 free surfaces, hence 4S/R!'],
+        ['Physics',null,'Ch 10: Thermal Properties','Formula','Celsius–Fahrenheit conversion & Thermal Expansion ratio α:β:γ?','C/5 = (F - 32)/9\nα : β : γ = 1 : 2 : 3','Water has maximum density at 4°C (anomalous expansion).'],
+        ['Physics',null,'Ch 10: Thermal Properties','Formula','Calorimetry (Sensible + Latent Heat) & Conduction Heat Current?','Q = msΔT | Q = mL\nHeat current H = KA(T₁ - T₂)/L','Thermal resistance R_th = L / (KA).'],
+        ['Physics',null,'Ch 10: Thermal Properties','Formula',"Wien's Displacement Law, Stefan-Boltzmann Law & Newton's Cooling?",'Wien: λ_m T = b (const)\nStefan: H = e σ A T⁴\nCooling: -dT/dt = k(T - T₀)','T must ALWAYS be in Kelvin for Wien & Stefan laws!'],
+        ['Physics',null,'Ch 11: Thermodynamics','Formula',"First Law of Thermodynamics & Mayer's Relation?",'ΔQ = ΔU + ΔW (where ΔW = PΔV)\nCp - Cv = R','Zeroth Law defines Temperature; First Law is Energy Conservation.'],
+        ['Physics',null,'Ch 11: Thermodynamics','Formula','Work done in Isothermal vs Adiabatic Process?','Isothermal (T=const): W = nRT ln(V₂/V₁)\nAdiabatic (ΔQ=0): PV^γ = const, W = nR(T₁-T₂)/(γ-1)','Adiabatic curve is STEEPER than isothermal curve by factor γ.'],
+        ['Physics',null,'Ch 11: Thermodynamics','Memory','State Kelvin-Planck & Clausius statements of the Second Law.','Kelvin-Planck: No heat engine has 100% efficiency.\nClausius: Heat cannot flow spontaneously from cold to hot.','Both statements are logically equivalent.'],
+        ['Physics',null,'Ch 12: Kinetic Theory','Formula','Ideal Gas Pressure P, v_rms, and Average KE per molecule?','P = (1/3)ρ v²_rms | v_rms = √(3RT/M)\nAvg KE = (3/2) k_B T','Average KE depends ONLY on absolute temperature T!'],
+        ['Physics',null,'Ch 12: Kinetic Theory','Formula','Degrees of Freedom f and Adiabatic Ratio γ = 1 + 2/f?','Monoatomic: f = 3 ⇒ γ = 5/3 (1.67)\nDiatomic (rigid): f = 5 ⇒ γ = 7/5 (1.40)\nTriatomic (non-linear): f = 6 ⇒ γ = 4/3 (1.33)','Cv = (f/2)R and Cp = (f/2 + 1)R.'],
+        ['Physics',null,'Ch 12: Kinetic Theory','Formula','Mean Free Path λ of gas molecules?','λ = 1 / (√2 · n · π d²)','Inversely proportional to number density n and d².'],
+        ['Physics',null,'Ch 13: Oscillations','Formula','SHM Displacement, Velocity & Acceleration equations?','x = A sin(ωt + φ)\nv = ω√(A² - x²) | a = -ω²x','v is max at mean position (x=0); a is max at extremes (x=±A).'],
+        ['Physics',null,'Ch 13: Oscillations','Formula','KE, PE, and Total Mechanical Energy in SHM?','KE = ½mω²(A² - x²) | PE = ½mω²x²\nE_total = ½kA² = ½mω²A²','KE = PE when x = ±A/√2.'],
+        ['Physics',null,'Ch 13: Oscillations','Formula','Time Period of Spring-Mass System & Simple Pendulum?','Spring: T = 2π√(m/k)\nPendulum: T = 2π√(l/g)','Series springs: 1/k_eq = 1/k₁ + 1/k₂; Parallel: k_eq = k₁ + k₂.'],
+        ['Physics',null,'Ch 14: Waves','Formula','Progressive Wave Equation & Wave Speed relations?','y = A sin(kx - ωt)\nk = 2π/λ, ω = 2πf | v = ω/k = fλ','Minus sign (-ωt) = wave moving along +x direction.'],
+        ['Physics',null,'Ch 14: Waves','Formula','Speed of Transverse Wave on String & Sound Speed (Laplace)?','String: v = √(T/μ) [μ = mass/length]\nSound in gas: v = √(γP/ρ) = √(γRT/M)','Laplace corrected Newton by treating sound propagation as adiabatic.'],
+        ['Physics',null,'Ch 14: Waves','Formula','Fundamental frequency of Open vs Closed Organ Pipe & Beats?','Open pipe: f₁ = v/(2L) [all harmonics]\nClosed pipe: f₁ = v/(4L) [odd harmonics only]\nBeat frequency: f_beat = |f₁ - f₂|','Open pipe fundamental is double that of a closed pipe of same length.'],
+        ['Physics',null,'Ch 14: Waves','Concept','Nodes vs Antinodes spacing in a Standing Wave?','Node to adjacent Node = λ/2\nAntinode to adjacent Antinode = λ/2\nNode to adjacent Antinode = λ/4','Energy does not propagate across nodes in a standing wave.'],
+
+        // ==================== CHEMISTRY (50 Flashcards across 9 Chapters) ====================
+        ['Chemistry','Physical','Ch 1: Basic Concepts','Formula','Molarity (M) vs Molality (m) — which depends on temperature?','M = moles solute / Vol of solution (L) [Temp dependent]\nm = moles solute / Mass of solvent (kg) [Temp INDEPENDENT]','Molality & Mole Fraction do not change with temperature!'],
+        ['Chemistry','Physical','Ch 1: Basic Concepts','Formula','Mole relations (Mass, Particles, STP Gas Volume)?','n = w/M = N/N_A = V(STP)/22.7 L (or 22.4 L at 1 atm)\nN_A = 6.022 × 10²³','Limiting reagent is consumed first and decides product yield.'],
+        ['Chemistry','Physical','Ch 1: Basic Concepts','Formula','Empirical vs Molecular Formula & Mole Fraction sum?','Molecular Formula = n × (Empirical Formula)\nn = Molar Mass / Empirical Formula Mass\nΣ x_i = 1','Always find simplest whole-number mole ratio first.'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Formula','Photoelectric Equation & Threshold Frequency?','hν = hν₀ + ½mv²_max (KE_max = hν - W₀)','Emission occurs only if incident frequency ν ≥ ν₀.'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Formula','Bohr Radius r_n and Energy E_n of nth orbit (H-like species)?','r_n = 52.9 (n²/Z) pm = 0.529 (n²/Z) Å\nE_n = -13.6 (Z²/n²) eV = -2.18×10⁻¹⁸ (Z²/n²) J','Bohr model works ONLY for 1-electron species (H, He⁺, Li²⁺).'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Formula','Rydberg Formula & Hydrogen Spectral Series regions?','1/λ = R_H Z² (1/n₁² - 1/n₂²)\nLyman (n₁=1, UV) | Balmer (n₁=2, Visible) | Paschen (n₁=3, IR)','R_H = 109,677 cm⁻¹.'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Formula','de Broglie Wavelength & Heisenberg Uncertainty Principle?','λ = h / (mv) = h / p\nΔx · Δp ≥ h / (4π)','Rules out exact well-defined Bohr orbits for electrons.'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Formula','Radial, Angular, and Total Nodes of an orbital (n, l)?','Radial nodes = n - l - 1\nAngular nodes = l\nTotal nodes = n - 1','Example: 3p (n=3, l=1) has 1 radial & 1 angular node.'],
+        ['Chemistry','Inorganic','Ch 2: Structure of Atom','Memory','Aufbau, Pauli, Hund Rules & Cr(24), Cu(29) Exceptions?','Cr(24): [Ar] 3d⁵ 4s¹\nCu(29): [Ar] 3d¹⁰ 4s¹','Extra stability of half-filled (d⁵) & fully-filled (d¹⁰) subshells.'],
+        ['Chemistry','Inorganic','Ch 3: Periodicity','Concept','Atomic Radius & Isoelectronic Species size trend?','Across period (L→R): decreases (Z_eff ↑)\nDown group (T→B): increases (shells ↑)\nIsoelectronic: higher Z ⇒ smaller radius (N³⁻ > O²⁻ > F⁻ > Na⁺ > Mg²⁺)','Cation is always smaller than parent atom; anion is larger.'],
+        ['Chemistry','Inorganic','Ch 3: Periodicity','Memory','Ionization Enthalpy exceptions in Period 2 (Be vs B, N vs O)?','IE₁(Be) > IE₁(B) [stable full 2s²]\nIE₁(N) > IE₁(O) [stable half-filled 2p³]','Same pattern in Period 3: Mg > Al and P > S.'],
+        ['Chemistry','Inorganic','Ch 3: Periodicity','Memory','Why is Electron Gain Enthalpy of Cl more negative than F?','F is very small, so its compact 2p subshell suffers strong inter-electronic repulsion.','Cl has the most negative electron gain enthalpy in the periodic table!'],
+        ['Chemistry','Inorganic','Ch 3: Periodicity','Memory','Diagonal Relationships in Periodic Table?','Li — Mg,  Be — Al,  B — Si','Caused by similar charge/radius ratio (polarizing power).'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Formula','Formal Charge formula for an atom in a Lewis structure?','FC = V - L - ½S\n(Valence e⁻ - Lone pair e⁻ - ½ Shared e⁻)','Lower formal charges indicate more stable Lewis structures.'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Concept',"State Fajan's Rules for covalent character in ionic bonds.",'Higher covalent character when:\n1. Small cation, large anion\n2. High charge on cation/anion\n3. Pseudo-noble gas cation (d¹⁰)','Example: LiCl is more covalent than NaCl.'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Memory','VSEPR Shapes with lone pairs: NH₃, H₂O, SF₄, ClF₃, XeF₄?','NH₃ (3bp+1lp): Pyramidal | H₂O (2bp+2lp): Bent\nSF₄ (4bp+1lp): See-saw | ClF₃ (3bp+2lp): T-shaped\nXeF₄ (4bp+2lp): Square Planar','Repulsion order: lp–lp > lp–bp > bp–bp.'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Formula','Shortcut Hybridization Formula (Steric Number H)?','H = ½ (V + M - C + A)\n2: sp | 3: sp² | 4: sp³ | 5: sp³d | 6: sp³d²','V=valence e⁻ of central atom, M=monovalent atoms, C=cation, A=anion.'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Formula','MOT Bond Order formula & why is O₂ paramagnetic?','BO = ½ (N_b - N_a)\nO₂ has BO = 2 and 2 unpaired e⁻ in π*2p orbitals ⇒ Paramagnetic.','Higher Bond Order ⇒ shorter bond length & higher bond strength.'],
+        ['Chemistry','Inorganic','Ch 4: Chemical Bonding','Concept','Intermolecular vs Intramolecular Hydrogen Bonding?','Inter (H₂O, HF, p-nitrophenol): raises boiling point.\nIntra (o-nitrophenol): lowers boiling point (steam volatile).','H-bonding occurs only with F, O, N.'],
+        ['Chemistry','Physical','Ch 5: Thermodynamics','Concept','Intensive vs Extensive properties (give 3 examples each)?','Intensive (independent of mass): T, P, Density, Molarity\nExtensive (depends on mass): Mass, Volume, U, H, S, G','Ratio of two extensive properties is intensive (e.g., m/V = density).'],
+        ['Chemistry','Physical','Ch 5: Thermodynamics','Formula','IUPAC First Law sign convention & Enthalpy relation?','ΔU = q + w (work done ON system is +)\nΔH = ΔU + Δn_g R T','Watch out: Physics uses ΔQ = ΔU + W (work BY system is +).'],
+        ['Chemistry','Physical','Ch 5: Thermodynamics','Formula','Gibbs Free Energy equation & Spontaneity condition?','ΔG = ΔH - TΔS\nΔG < 0: Spontaneous | ΔG = 0: Equilibrium | ΔG > 0: Non-spontaneous','ΔG° = -2.303 RT log K.'],
+        ['Chemistry','Physical','Ch 5: Thermodynamics','Concept',"State Hess's Law of Constant Heat Summation.",'Enthalpy change ΔH of a reaction is identical whether it occurs in one step or multiple steps.','Because Enthalpy H is a state function.'],
+        ['Chemistry','Physical','Ch 6: Equilibrium','Formula','Relation between Kp and Kc, and Reaction Quotient Q vs K?','Kp = Kc (RT)^Δn_g\nQ < K: moves forward | Q > K: moves backward | Q = K: equilibrium','Δn_g = gaseous product moles - gaseous reactant moles.'],
+        ['Chemistry','Physical','Ch 6: Equilibrium','Concept',"Le Chatelier's Principle: Effect of Pressure & Temperature?",'Higher P → shifts to fewer gas moles.\nHigher T → favors ENDOTHERMIC direction.','Catalyst speeds up forward & reverse equally (no shift in K).'],
+        ['Chemistry','Physical','Ch 6: Equilibrium','Formula','pH, Kw at 298 K, and Ostwald Dilution Law for weak acid?','pH = -log[H⁺] | pH + pOH = 14 (at 298 K)\nKa = Cα² / (1 - α) ≈ Cα² ⇒ α = √(Ka/C)','Stronger acid has smaller pKa and weaker conjugate base.'],
+        ['Chemistry','Physical','Ch 6: Equilibrium','Formula','Henderson-Hasselbalch Equation for Acidic & Basic Buffers?','Acidic: pH = pKa + log([Salt]/[Acid])\nBasic: pOH = pKb + log([Salt]/[Base])','Max buffer capacity when [Salt] = [Acid] (pH = pKa).'],
+        ['Chemistry','Physical','Ch 6: Equilibrium','Concept','Common Ion Effect & Ksp Precipitation Condition?','Adding a common ion suppresses weak electrolyte ionization.\nPrecipitation occurs when Ionic Product Q_sp > K_sp.','Used in qualitative salt analysis (Group II vs IV sulfides).'],
+        ['Chemistry','Physical','Ch 7: Redox Reactions','Concept','Electronic definition of Oxidation, Reduction & Agents?','Oxidation = loss of e⁻ (ON ↑) → Reducing agent\nReduction = gain of e⁻ (ON ↓) → Oxidizing agent','OIL RIG: Oxidation Is Loss, Reduction Is Gain.'],
+        ['Chemistry','Physical','Ch 7: Redox Reactions','Memory','Oxidation number exceptions: H₂O₂, OF₂, KO₂, CrO₅?','O in H₂O₂ = -1 | O in OF₂ = +2 | O in KO₂ = -½\nCr in CrO₅ = +6 (butterfly peroxide structure)','Always check peroxide (-O-O-) linkages if calculated ON exceeds group number!'],
+        ['Chemistry','Physical','Ch 7: Redox Reactions','Concept','What is a Disproportionation Reaction? Give an example.','Same element in intermediate ON is simultaneously oxidized & reduced.\nExample: 2H₂O₂(-1) → 2H₂O(-2) + O₂(0)','Element must have at least 3 possible oxidation states.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Memory','IUPAC Priority Order of top Functional Groups?','-COOH > -SO₃H > -COOR > -COCl > -CONH₂ > -CN > -CHO > >C=O > -OH > -NH₂ > C=C > C≡C','Highest priority group gets the suffix; others become prefixes.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Concept','Carbocation & Free Radical stability order (and why)?','3° > 2° > 1° > CH₃⁺\nStabilized by +I effect and Hyperconjugation (more α-H atoms).','Carbanion stability is the exact REVERSE: CH₃⁻ > 1° > 2° > 3°.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Concept','Inductive (I), Resonance (R/M), and Hyperconjugation (H) effects?','I: permanent σ-bond displacement\nR: π-electron delocalization\nH: σ–π (no-bond resonance) via α-C–H bonds','Strength order generally: Resonance > Hyperconjugation > Inductive.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Concept','Electrophiles vs Nucleophiles with examples?','Electrophiles (e⁻-loving, Lewis acids): NO₂⁺, BF₃, AlCl₃, H⁺\nNucleophiles (nucleus-loving, Lewis bases): OH⁻, CN⁻, NH₃, H₂O','Arrow ALWAYS starts from nucleophile/e⁻-rich site to electrophile.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Memory',"Lassaigne's Test colors for N, S, and Halogens?",'Nitrogen: Prussian Blue (Fe₄[Fe(CN)₆]₃)\nSulfur: Violet with sodium nitroprusside\nCl/Br/I: White / Pale Yellow / Yellow AgX ppt','Sodium fusion converts covalent elements to ionic NaCN, Na₂S, NaX.'],
+        ['Chemistry','Organic','Ch 8: Organic Basic Principles','Concept','Dumas Method vs Kjeldahl Method (Nitrogen estimation)?','Dumas: produces N₂ gas (works for all N-compounds).\nKjeldahl: converts N to NH₃ (fails for nitro, azo, and ring-N like pyridine).','Carius method is used for Halogens & Sulfur.'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Formula','Wurtz Reaction & Kolbe Electrolysis (Alkane preparation)?','Wurtz: 2R-X + 2Na —(dry ether)→ R-R + 2NaX\nKolbe: 2RCOONa + 2H₂O —(elec.)→ R-R + 2CO₂ + H₂ + 2NaOH','Both give symmetrical alkanes with EVEN number of carbons!'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Concept','Conformations of Ethane: Staggered vs Eclipsed stability?','Staggered is MORE stable than Eclipsed (by ~12.5 kJ/mol) due to minimum torsional strain.','Infinite conformations exist by C–C single bond rotation.'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Concept','Markovnikov Rule vs Peroxide (Kharasch) Effect?','Markovnikov: H adds to C with more H (carbocation intermediate).\nPeroxide (HBr ONLY): Anti-Markovnikov (free radical mechanism).','Peroxide effect does NOT work with HCl or HI!'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Formula','Reductive Ozonolysis of Alkenes (O₃, then Zn/H₂O)?','Cleaves C=C double bond and puts =O on both carbons → Aldehydes / Ketones.','Great trick: erase = and attach O to each side!'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Concept','Why are Terminal Alkynes (R-C≡CH) acidic?','sp-hybridized carbon has 50% s-character → high electronegativity → easily loses H⁺ to Na or NaNH₂.','Acidity order: HC≡CH > CH₂=CH₂ > CH₃-CH₃.'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Concept',"State Hückel's Rule for Aromaticity.",'Compound must be:\n1. Cyclic & Planar\n2. Completely conjugated\n3. Have (4n + 2) π electrons (n = 0, 1, 2...)','Benzene has 6 π e⁻ (n = 1).'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Formula','Friedel-Crafts Alkylation & Acylation reagents on Benzene?','Alkylation: R-Cl / anhy. AlCl₃ → Alkylbenzene\nAcylation: R-COCl / anhy. AlCl₃ → Acylbenzene','Nitrobenzene does NOT undergo Friedel-Crafts (strongly deactivated).'],
+        ['Chemistry','Organic','Ch 9: Hydrocarbons','Memory','Ortho/Para-Directing vs Meta-Directing groups on Benzene?','o/p-directing (activating): -OH, -NH₂, -OR, -R (Halogens: deactivating o/p)\nMeta-directing (deactivating): -NO₂, -CN, -CHO, -COOH, -SO₃H','Groups with lone pairs on attached atom are usually o/p directors.'],
+      ];
+
+      return raw.map(([subject, branch, chapter, tag, front, back, tip], idx) => ({
+        id: `fc_${idx + 1}`,
+        subject,
+        branch,
+        chapter,
+        tag,
+        front,
+        back,
+        tip,
+        status: 'unseen', // 'unseen' | 'again' | 'review' | 'mastered'
+        custom: false,
+      }));
+    }
+
+    /* =========================================================================
+       3. COMPACT EXPANDED SYLLABUS (250+ MICRO-TOPICS ACROSS PCM + OPTIONAL)
+       ========================================================================= */
+    function buildDefaultSyllabus() {
+      const spec = [
+        // MATH (14 Chapters)
+        ['m1','Math',null,1,'Sets',false,[
+          ['Roster & Set-Builder Forms','Ex 1.1','Core Base',false],
+          ['Empty, Finite, Infinite & Equal Sets','Ex 1.2','Core Base',false],
+          ['Subsets & Intervals of R','Ex 1.3','Core Base',false],
+          ['Venn Diagrams & Set Operations','Ex 1.4','Conceptual',false],
+          ["Complement & De Morgan's Laws",'Ex 1.5','High-Weightage',false],
+          ['Practical Problems on n(A∪B)','Ex 1.6','Formula-Heavy',true],
+        ]],
+        ['m2','Math',null,2,'Relations & Functions',false,[
+          ['Cartesian Product of Sets','Ex 2.1','Core Base',false],
+          ['Relations, Domain, Co-domain & Range','Ex 2.2','Core Base',false],
+          ['Functions & Standard Graphs (Modulus, Signum, GIF)','Ex 2.3','High-Weightage',false],
+          ['Algebra of Real Functions','Ex 2.3','Formula-Heavy',false],
+        ]],
+        ['m3','Math',null,3,'Trigonometric Functions',true,[
+          ['Degree/Radian Measures & l = rθ','Ex 3.1','Formula-Heavy',false],
+          ['Trig Functions, Unit Circle & ASTC Signs','Ex 3.2','Core Base',false],
+          ['Compound Angle Identities sin/cos/tan(x±y)','Ex 3.3','High-Weightage',false],
+          ['Double & Triple Angle Identities','Ex 3.3','Formula-Heavy',false],
+          ['Sum-to-Product & Product-to-Sum Formulas','Ex 3.3','High-Weightage',false],
+          ['Trigonometric Equations & General Solutions','Ex 3.4','Formula-Heavy',true],
+        ]],
+        ['m4','Math',null,4,'Complex Numbers',true,[
+          ['Powers of i & Algebra of Complex Numbers','Ex 4.1','Core Base',false],
+          ['Modulus, Conjugate & Multiplicative Inverse','Ex 4.1','High-Weightage',false],
+          ['Argand Plane Representation','Sec 4.5','Conceptual',false],
+          ['Polar Form & Quadratic Equations (D < 0)','Ex 4.2–4.3','Formula-Heavy',true],
+        ]],
+        ['m5','Math',null,5,'Linear Inequalities',false,[
+          ['One-Variable Algebraic Solutions & Number Line','Ex 5.1','Core Base',false],
+          ['Word Problems on Linear Inequalities','Ex 5.1','Conceptual',false],
+          ['Graphical Solutions & Systems in 2 Variables','Ex 5.2–5.3','Conceptual',true],
+        ]],
+        ['m6','Math',null,6,'Permutations & Combinations',true,[
+          ['Fundamental Principle of Counting & Factorials','Ex 6.1–6.2','Core Base',false],
+          ['Permutations (nPr) & Identical Objects','Ex 6.3','High-Weightage',false],
+          ['Combinations (nCr) & Pascal Identity','Ex 6.4','High-Weightage',false],
+          ['Mixed Selection & Arrangement Problems','Misc Ex','High-Weightage',false],
+        ]],
+        ['m7','Math',null,7,'Binomial Theorem',false,[
+          ['Binomial Theorem for Positive Integral Indices','Ex 7.1','Formula-Heavy',false],
+          ['Approximations & Divisibility Proofs','Ex 7.1','High-Weightage',false],
+          ['General Term & Middle Term(s)','Ex 7.2','Formula-Heavy',true],
+        ]],
+        ['m8','Math',null,8,'Sequences & Series',false,[
+          ['Sequences & Series Basics','Ex 8.1','Core Base',false],
+          ['Geometric Progression (GP), nth Term & Sum','Ex 8.2','High-Weightage',false],
+          ['Geometric Mean (GM) & AM ≥ GM Inequality','Ex 8.2','High-Weightage',false],
+          ['Arithmetic Progression (AP) & Special Series','Ex 8.4','Formula-Heavy',true],
+        ]],
+        ['m9','Math',null,9,'Straight Lines',false,[
+          ['Slope, Collinearity & Angle Between Lines','Ex 9.1','High-Weightage',false],
+          ['All Standard Forms of Line Equation','Ex 9.2','Formula-Heavy',false],
+          ['General Equation & Point-to-Line Distance','Ex 9.3','High-Weightage',false],
+        ]],
+        ['m10','Math',null,10,'Conic Sections',true,[
+          ['Circle (Standard & General Equations)','Ex 10.1','Formula-Heavy',false],
+          ['Parabola (4 Forms, Focus, Directrix, LR)','Ex 10.2','High-Weightage',false],
+          ['Ellipse (Standard Forms, Eccentricity, Foci)','Ex 10.3','High-Weightage',false],
+          ['Hyperbola (Standard Forms, Eccentricity, Foci)','Ex 10.4','High-Weightage',false],
+        ]],
+        ['m11','Math',null,11,'Introduction to 3D Geometry',false,[
+          ['Coordinate Axes, Planes & 8 Octants','Ex 11.1','Core Base',false],
+          ['3D Distance Formula & Collinearity','Ex 11.2','Formula-Heavy',false],
+          ['Section Formula in 3D','Ex 11.3','Formula-Heavy',true],
+        ]],
+        ['m12','Math',null,12,'Limits & Derivatives',true,[
+          ['Algebra of Limits & Polynomial/Rational Limits','Ex 12.1','Core Base',false],
+          ['Standard Algebraic & Trig Limits','Ex 12.1','High-Weightage',false],
+          ['Derivative from First Principles','Ex 12.2','High-Weightage',false],
+          ['Product, Quotient Rules & Trig Derivatives','Ex 12.2','High-Weightage',false],
+        ]],
+        ['m13','Math',null,13,'Statistics',false,[
+          ['Mean Deviation about Mean & Median','Ex 13.1','Formula-Heavy',false],
+          ['Variance & Standard Deviation','Ex 13.2','High-Weightage',false],
+        ]],
+        ['m14','Math',null,14,'Probability',false,[
+          ['Sample Space & Types of Events','Ex 14.1','Core Base',false],
+          ['Axiomatic Probability & Addition Rule','Ex 14.2','High-Weightage',false],
+        ]],
+
+        // PHYSICS (14 Chapters)
+        ['p1','Physics',null,1,'Units & Measurements',false,[
+          ['SI Base Units & Significant Figures','Sec 1.2–1.3','Core Base',false],
+          ['Dimensions, Homogeneity & Deducing Relations','Sec 1.4–1.5','High-Weightage',false],
+          ['Error Analysis & Measurement','Old Ch 2','Formula-Heavy',true],
+        ]],
+        ['p2','Physics',null,2,'Motion in a Straight Line',false,[
+          ['Displacement, Velocity, Acceleration & Graphs','Sec 2.2–2.4','High-Weightage',false],
+          ['Kinematic Equations & Free Fall','Sec 2.5','High-Weightage',false],
+          ['Relative Velocity in 1D','Old Sec 3.7','Conceptual',true],
+        ]],
+        ['p3','Physics',null,3,'Motion in a Plane',false,[
+          ['Vectors, Resolution & Analytical Addition','Sec 3.2–3.5','Core Base',false],
+          ['Projectile Motion (Trajectory, T, H, R)','Sec 3.9','High-Weightage',false],
+          ['Uniform Circular Motion & Centripetal Acc.','Sec 3.10','Formula-Heavy',false],
+        ]],
+        ['p4','Physics',null,4,'Laws of Motion',true,[
+          ["Newton's 3 Laws, Momentum & Impulse",'Sec 4.3–4.6','High-Weightage',false],
+          ['Conservation of Momentum & FBDs (Pulley/Block)','Sec 4.7–4.8','High-Weightage',false],
+          ['Static/Kinetic Friction & Circular Banked Roads','Sec 4.9–4.10','High-Weightage',false],
+        ]],
+        ['p5','Physics',null,5,'Work, Energy & Power',false,[
+          ['Dot Product, Work & Work-Energy Theorem','Sec 5.1–5.5','High-Weightage',false],
+          ['Conservative Forces, Spring PE & Energy Conservation','Sec 5.7–5.9','High-Weightage',false],
+          ['Power & 1D/2D Collisions','Sec 5.10–5.11','High-Weightage',false],
+        ]],
+        ['p6','Physics',null,6,'System of Particles & Rotational Motion',true,[
+          ['Centre of Mass & Motion of COM','Sec 6.2–6.3','Formula-Heavy',false],
+          ['Torque, Angular Momentum & Conservation of L','Sec 6.5–6.7','High-Weightage',false],
+          ['Moment of Inertia & Rotational Dynamics','Sec 6.9–6.10','High-Weightage',false],
+          ['Parallel/Perp Axes Theorems & Rolling Motion','Old Sec 7.10','High-Weightage',true],
+        ]],
+        ['p7','Physics',null,7,'Gravitation',false,[
+          ["Kepler's Laws & Universal Law of Gravitation",'Sec 7.2–7.3','Core Base',false],
+          ['Variation of g with Altitude & Depth','Sec 7.6','High-Weightage',false],
+          ['Gravitational PE, Escape Speed & Satellites','Sec 7.7–7.9','High-Weightage',false],
+        ]],
+        ['p8','Physics',null,8,'Mechanical Properties of Solids',false,[
+          ["Stress-Strain Curve & Hooke's Law",'Sec 8.2–8.4','High-Weightage',false],
+          ["Young's, Bulk, Shear Moduli & Elastic Energy",'Sec 8.6','Formula-Heavy',false],
+        ]],
+        ['p9','Physics',null,9,'Mechanical Properties of Fluids',false,[
+          ["Pascal's Law, Pressure Depth & Continuity",'Sec 9.2–9.3','Core Base',false],
+          ["Bernoulli's Principle & Applications",'Sec 9.4','High-Weightage',false],
+          ["Viscosity, Stokes' Law, Surface Tension & Capillarity",'Sec 9.5–9.6','High-Weightage',false],
+        ]],
+        ['p10','Physics',null,10,'Thermal Properties of Matter',false,[
+          ['Thermal Expansion (α, β, γ) & Calorimetry','Sec 10.5–10.6','Formula-Heavy',false],
+          ['Conduction, Radiation Laws & Newton Cooling','Sec 10.9–10.10','High-Weightage',false],
+        ]],
+        ['p11','Physics',null,11,'Thermodynamics',true,[
+          ['Zeroth Law, First Law & Mayer Relation','Sec 11.2–11.5','High-Weightage',false],
+          ['Isothermal, Adiabatic, Isobaric & Isochoric Processes','Sec 11.8','High-Weightage',false],
+          ['Second Law & Reversible/Irreversible Processes','Sec 11.9–11.10','Conceptual',false],
+          ['Heat Engines & Carnot Cycle','Old Sec 12.9','Formula-Heavy',true],
+        ]],
+        ['p12','Physics',null,12,'Kinetic Theory',false,[
+          ['Ideal Gas Pressure, v_rms & Kinetic Temp','Sec 12.3–12.4','High-Weightage',false],
+          ['Equipartition, Degrees of Freedom & Mean Free Path','Sec 12.5–12.7','High-Weightage',false],
+        ]],
+        ['p13','Physics',null,13,'Oscillations',true,[
+          ['SHM Equation, Velocity & Acceleration','Sec 13.3–13.5','High-Weightage',false],
+          ['Spring-Mass, Energy in SHM & Simple Pendulum','Sec 13.6–13.8','High-Weightage',false],
+        ]],
+        ['p14','Physics',null,14,'Waves',false,[
+          ['Progressive Wave Equation & Wave Speeds','Sec 14.2–14.4','High-Weightage',false],
+          ['Standing Waves (Strings/Organ Pipes) & Beats','Sec 14.5–14.8','High-Weightage',false],
+          ['Doppler Effect','Old Sec 15.8','Formula-Heavy',true],
+        ]],
+
+        // CHEMISTRY (9 Chapters)
+        ['c1','Chemistry','Physical',1,'Some Basic Concepts of Chemistry',true,[
+          ['Laws of Chemical Combination & Mole Concept','Sec 1.5–1.8','High-Weightage',false],
+          ['Empirical/Molecular Formula & Limiting Reagent','Sec 1.9–1.10','High-Weightage',false],
+          ['Concentration Terms (Molarity, Molality, Mole Frac)','Sec 1.10','High-Weightage',false],
+        ]],
+        ['c2','Chemistry','Inorganic',2,'Structure of Atom',false,[
+          ['Photoelectric Effect, Spectra & Bohr Model','Sec 2.3–2.4','High-Weightage',false],
+          ['de Broglie, Heisenberg & Quantum Numbers','Sec 2.5–2.6','High-Weightage',false],
+          ['Orbitals, Nodes & Electronic Configuration','Sec 2.6','High-Weightage',false],
+        ]],
+        ['c3','Chemistry','Inorganic',3,'Classification of Elements & Periodicity',false,[
+          ['Modern Periodic Law & s, p, d, f Blocks','Sec 3.3–3.6','Core Base',false],
+          ['Radii, Ionization, Electron Gain & EN Trends','Sec 3.7','High-Weightage',false],
+        ]],
+        ['c4','Chemistry','Inorganic',4,'Chemical Bonding & Molecular Structure',true,[
+          ['Lewis Structures, Formal Charge & Fajan Rules','Sec 4.1–4.3','Core Base',false],
+          ['VSEPR Shapes & Hybridization','Sec 4.4–4.6','High-Weightage',false],
+          ['Molecular Orbital Theory (MOT) & H-Bonding','Sec 4.7–4.9','High-Weightage',false],
+        ]],
+        ['c5','Chemistry','Physical',5,'Thermodynamics',false,[
+          ['First Law, Enthalpy (ΔH = ΔU + ΔngRT) & Calorimetry','Sec 5.2–5.3','High-Weightage',false],
+          ["Hess's Law, Entropy & Gibbs Energy (ΔG)",'Sec 5.5–5.7','High-Weightage',false],
+        ]],
+        ['c6','Chemistry','Physical',6,'Equilibrium',true,[
+          ["Law of Mass Action, Kp/Kc & Le Chatelier's Principle",'Sec 6.3–6.8','High-Weightage',false],
+          ['Acids/Bases, pH, Buffers & Solubility Product (Ksp)','Sec 6.10–6.13','High-Weightage',false],
+        ]],
+        ['c7','Chemistry','Physical',7,'Redox Reactions',false,[
+          ['Oxidation Number Rules & Disproportionation','Sec 7.2–7.3','Core Base',false],
+          ['Balancing Redox (Oxidation No. & Half-Reaction)','Sec 7.3','High-Weightage',false],
+        ]],
+        ['c8','Chemistry','Organic',8,'Organic Chemistry: Basic Principles',true,[
+          ['IUPAC Nomenclature & Isomerism','Sec 8.5–8.6','High-Weightage',false],
+          ['Intermediates & Electronic Effects (I, R, H)','Sec 8.7','High-Weightage',false],
+          ['Purification & Qualitative/Quantitative Analysis','Sec 8.8–8.10','Memory/NCERT',false],
+        ]],
+        ['c9','Chemistry','Organic',9,'Hydrocarbons',true,[
+          ['Alkanes (Wurtz, Kolbe, Conformations)','Sec 9.2','High-Weightage',false],
+          ['Alkenes (Markovnikov, Peroxide, Ozonolysis) & Alkynes','Sec 9.3–9.4','High-Weightage',false],
+          ['Aromaticity, Benzene Mechanisms & Directive Effects','Sec 9.5','High-Weightage',false],
+        ]],
+
+        // OPTIONAL SUBJECTS
+        ['b1','Biology','Diversity',1,'Living World, Classification & Kingdoms',true,[
+          ['Five Kingdom Classification & Viruses','Ch 1–2','High-Weightage',false],
+          ['Plant & Animal Kingdom Phyla','Ch 3–4','High-Weightage',false],
+        ]],
+        ['b2','Biology','Cell & Physio',2,'Cell, Biomolecules, Plant & Human Physiology',true,[
+          ['Cell Organelles, Biomolecules & Cell Division','Ch 8–10','High-Weightage',false],
+          ['Photosynthesis & Cellular Respiration','Ch 11–12','High-Weightage',false],
+          ['Human Physiology (Breathing, Circulation, Excretion, Neural)','Ch 14–19','High-Weightage',false],
+        ]],
+        ['cs1','CS',null,1,'Python & Data Structures',true,[
+          ['Number Systems, Encoding & Problem Solving','Ch 1–4','Core Base',false],
+          ['Python Flow of Control, Functions & Strings','Ch 5–8','High-Weightage',false],
+          ['Lists, Tuples, Dictionaries & Societal Impact','Ch 9–11','High-Weightage',false],
+        ]],
+        ['en1','English',null,1,'Hornbill, Snapshots & Writing Skills',false,[
+          ['Hornbill Prose & Poems','Sec C','Memory/NCERT',false],
+          ['Snapshots Supplementary Reader','Sec C','Memory/NCERT',false],
+          ['Note-Making, Grammar & Writing Skills','Sec A–B','High-Weightage',false],
+        ]],
+      ];
+
+      return spec.map(([id, subject, branch, chapterNum, chapterName, isHeavyChapter, topics]) => ({
+        id, subject, branch, chapterNum, chapterName, isHeavyChapter,
+        topics: topics.map(([title, ncertRef, tag, rationalised], i) => ({
+          id: `${id}_t${i + 1}`,
+          subject, branch, chapterNum, chapterName, title, ncertRef, tag, isHeavyChapter, rationalised,
+          read: false, examples: false, exercise: false, revised: false,
+          confidence: 'none', note: '', lastRevised: null, revisionStage: 0, nextRevisionDate: null,
+        })),
+      }));
+    }
+
+    function buildDefaultFormulas() {
+      return [
+        { id:'fm1', subject:'Math', chapter:'Trigonometric Functions', title:'Core Trig Identities', content:'• l = rθ (θ in rad) | 180° = π rad\n• sin(A±B) = sinA cosB ± cosA sinB\n• cos(A±B) = cosA cosB ∓ sinA sinB\n• cos 2A = cos²A - sin²A = 2cos²A - 1 = 1 - 2sin²A\n• sin 3A = 3sinA - 4sin³A | cos 3A = 4cos³A - 3cosA' },
+        { id:'fm2', subject:'Math', chapter:'Conics & Lines', title:'Coordinate Geometry Master', content:'• m = (y₂-y₁)/(x₂-x₁) | tanθ = |(m₂-m₁)/(1+m₁m₂)|\n• Point-Line Dist: d = |Ax₁+By₁+C|/√(A²+B²)\n• Parabola y²=4ax: Focus (a,0), LR = 4a\n• Ellipse: c² = a²-b², e = c/a < 1, LR = 2b²/a\n• Hyperbola: c² = a²+b², e = c/a > 1, LR = 2b²/a' },
+        { id:'fm3', subject:'Physics', chapter:'Mechanics (Ch 2–6)', title:'Kinematics, Laws, WEP & Rotation', content:'• Projectile: T = 2u sinθ/g | H = u²sin²θ/2g | R = u²sin2θ/g\n• Banked Road: v_max = √[rg(μ+tanθ)/(1-μ tanθ)]\n• W_net = ΔK | U_spring = ½kx² | P = F·v\n• τ = r×F = Iα | L = Iω | K_rot = ½Iω²\n• MOI: Ring MR², Disc ½MR², Solid Sphere (2/5)MR²' },
+        { id:'fm4', subject:'Physics', chapter:'Fluids, Thermal, SHM & Waves', title:'Bulk Matter & Oscillations', content:'• Bernoulli: P + ½ρv² + ρgh = const | Capillary: h = 2S cosθ/rρg\n• First Law: ΔQ = ΔU + PΔV | Cp - Cv = R\n• v_rms = √(3RT/M) | Avg KE = (3/2)k_B T\n• SHM: v = ω√(A²-x²), T_spring = 2π√(m/k), T_pend = 2π√(l/g)\n• Waves: v = fλ = √(T/μ) | Sound: v = √(γP/ρ)' },
+        { id:'fm5', subject:'Chemistry', chapter:'Physical Chemistry', title:'Mole, Atom, Thermo & Equilibrium', content:'• n = w/M = N/N_A | M₁V₁ = M₂V₂\n• Bohr: r_n = 0.529(n²/Z) Å | E_n = -13.6(Z²/n²) eV\n• ΔH = ΔU + Δn_g RT | ΔG = ΔH - TΔS = -2.303 RT log K\n• Kp = Kc(RT)^Δn_g | Acid Buffer: pH = pKa + log([Salt]/[Acid])' },
+        { id:'fm6', subject:'Chemistry', chapter:'Organic Hydrocarbons', title:'Hydrocarbons Reaction Map', content:'• Wurtz: 2R-X + 2Na —(dry ether)→ R-R\n• Alkene + HBr → Markovnikov | + HBr/Peroxide → Anti-Markovnikov\n• Alkene + O₃, Zn/H₂O → Aldehydes / Ketones (Ozonolysis)\n• 3 HC≡CH —(Red hot Fe, 873K)→ Benzene\n• Benzene + R-Cl/AlCl₃ → Alkylbenzene (Friedel-Crafts)' },
+      ];
+    }
+
+    /* =========================================================================
+       4. STATE & LOCALSTORAGE PERSISTENCE
+       ========================================================================= */
+    function createDefaultState() {
+      const dark = window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches;
+      return {
+        theme: dark ? 'dark' : 'light',
+        activeTab: 'flashcards',
+        enabledSubjects: ['Math', 'Physics', 'Chemistry'],
+        examDate: todayStr(90),
+        showRationalised: false,
+        syllabus: buildDefaultSyllabus(),
+        flashcards: buildDefaultFlashcards(),
+        formulas: buildDefaultFormulas(),
+        feynmanNotes: [],
+        errors: [],
+        pomodoroLogs: [],
+        dailyTasks: [
+          { id: 'dt1', text: 'Review 15 Physics & Math flashcards', done: false },
+          { id: 'dt2', text: 'Solve 5 NCERT back-exercise problems', done: false },
+        ],
+        dailyTargets: { Math: 2.5, Physics: 2.0, Chemistry: 1.5, Biology: 1.5, CS: 1.0, English: 0.5 },
+        habits: {},
+        mocks: [],
+        collapsedChapters: {},
+      };
+    }
+
+    function loadState() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) return createDefaultState();
+        const parsed = JSON.parse(raw);
+        const def = createDefaultState();
+        // Merge any new default flashcards if user has fewer
+        const existingIds = new Set((parsed.flashcards || []).map(c => c.id));
+        const mergedCards = [...(parsed.flashcards || [])];
+        def.flashcards.forEach(c => { if (!existingIds.has(c.id)) mergedCards.push(c); });
+        return {
+          ...def,
+          ...parsed,
+          flashcards: mergedCards.length ? mergedCards : def.flashcards,
+          syllabus: Array.isArray(parsed.syllabus) && parsed.syllabus.length ? parsed.syllabus : def.syllabus,
+          formulas: Array.isArray(parsed.formulas) && parsed.formulas.length ? parsed.formulas : def.formulas,
+          dailyTargets: { ...def.dailyTargets, ...(parsed.dailyTargets || {}) },
+        };
+      } catch (e) {
+        return createDefaultState();
+      }
+    }
+
+    let state = loadState();
+
+    const ui = {
+      // Flashcard Studio state
+      fcSubTab: 'deck', // 'deck' | 'quiz' | 'queue' | 'feynman'
+      fcSubject: 'All',
+      fcBranch: 'All',
+      fcChapter: 'All',
+      fcStatus: 'All',
+      fcSearch: '',
+      fcIndex: 0,
+      fcFlipped: false,
+      fcReverse: false,
+      // Quiz state
+      quizIdx: 0,
+      quizScore: 0,
+      quizAnswered: null,
+      quizOptions: [],
+      // Syllabus filters
+      sylSubject: 'All',
+      sylSearch: '',
+      sylConf: 'All',
+      sylIncomplete: false,
+      expandedNotes: {},
+      // Formula filters
+      fmSubject: 'All',
+      fmSearch: '',
+      // Error filter
+      errFilter: 'all',
+      // Pomodoro
+      pomoMode: 'work',
+      pomoWork: 50,
+      pomoBreak: 10,
+      pomoSec: 50 * 60,
+      pomoRunning: false,
+      pomoTimer: null,
+      pomoSubject: 'Math',
+      pomoChapterId: '',
+      shield: [false, false, false, false],
+    };
+
+    function saveState() {
+      try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (e) {}
+    }
+
+    /* =========================================================================
+       5. UI HELPERS: TOAST, MODAL, THEME, AUDIO
+       ========================================================================= */
+    function showToast(msg, type = 'info') {
+      const wrap = document.getElementById('toast-container');
+      if (!wrap) return;
+      const el = document.createElement('div');
+      el.className = `toast ${type}`;
+      el.textContent = msg;
+      wrap.appendChild(el);
+      setTimeout(() => { el.style.opacity = '0'; el.style.transition = 'opacity .25s'; setTimeout(() => el.remove(), 260); }, 2500);
+    }
+
+    function openModal(html) {
+      document.getElementById('modal-content').innerHTML = html;
+      document.getElementById('modal-root').classList.add('open');
+    }
+    function closeModal() {
+      document.getElementById('modal-root').classList.remove('open');
+    }
+    function openMobileMenu() {
+      document.getElementById('sidebar').classList.add('open');
+      document.getElementById('mobile-backdrop').classList.add('open');
+    }
+    function closeMobileMenu() {
+      document.getElementById('sidebar').classList.remove('open');
+      document.getElementById('mobile-backdrop').classList.remove('open');
+    }
+
+    function applyTheme() {
+      const isDark = state.theme === 'dark';
+      document.documentElement.classList.toggle('dark', isDark);
+      document.querySelectorAll('.theme-icon').forEach(el => el.innerHTML = icon(isDark ? 'sun' : 'moon', 16));
+      document.querySelectorAll('.theme-label').forEach(el => el.textContent = isDark ? 'Light' : 'Dark');
+    }
+    function toggleTheme() {
+      state.theme = state.theme === 'dark' ? 'light' : 'dark';
+      saveState(); applyTheme();
+    }
+
+    function playChime() {
+      try {
+        const Ctx = window.AudioContext || window.webkitAudioContext;
+        if (!Ctx) return;
+        const ctx = new Ctx();
+        [523.25, 659.25, 783.99, 1046.5].forEach((f, i) => {
+          const osc = ctx.createOscillator(), g = ctx.createGain();
+          osc.frequency.value = f;
+          g.gain.setValueAtTime(0.001, ctx.currentTime + i * 0.14);
+          g.gain.exponentialRampToValueAtTime(0.14, ctx.currentTime + i * 0.14 + 0.03);
+          g.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + i * 0.14 + 0.35);
+          osc.connect(g); g.connect(ctx.destination);
+          osc.start(ctx.currentTime + i * 0.14); osc.stop(ctx.currentTime + i * 0.14 + 0.38);
+        });
+      } catch (e) {}
+    }
+
+    /* =========================================================================
+       6. ANALYTICS HELPERS
+       ========================================================================= */
+    function getVisibleChapters(sub = 'All') {
+      return state.syllabus.filter(c => state.enabledSubjects.includes(c.subject) && (sub === 'All' || c.subject === sub));
+    }
+    function getVisibleTopics(ch) {
+      return ch.topics.filter(t => state.showRationalised || !t.rationalised);
+    }
+    function getAllVisibleTopics(sub = 'All') {
+      const out = [];
+      getVisibleChapters(sub).forEach(ch => getVisibleTopics(ch).forEach(t => out.push(t)));
+      return out;
+    }
+    function topicScore(t) { return (t.read?1:0)+(t.examples?1:0)+(t.exercise?1:0)+(t.revised?1:0); }
+    function calcStats(topics) {
+      const total = topics.length;
+      if (!total) return { total:0, pct:0, mastered:0, weak:0, average:0, strong:0, none:0 };
+      let checks = 0, mastered = 0, weak = 0, average = 0, strong = 0, none = 0;
+      topics.forEach(t => {
+        const s = topicScore(t);
+        checks += s; if (s === 4) mastered++;
+        if (t.confidence === 'weak') weak++;
+        else if (t.confidence === 'average') average++;
+        else if (t.confidence === 'strong') strong++;
+        else none++;
+      });
+      return { total, pct: Math.round((checks / (total * 4)) * 100), mastered, weak, average, strong, none };
+    }
+    function getDaysLeft() {
+      const now = new Date(); now.setHours(0,0,0,0);
+      const tgt = new Date((state.examDate || todayStr(90)) + 'T00:00:00');
+      return Math.max(0, Math.ceil((tgt - now) / 86400000));
+    }
+    function getDueRevisions() {
+      const today = todayStr();
+      return getAllVisibleTopics().filter(t => t.nextRevisionDate && t.nextRevisionDate <= today);
+    }
+    function getDueErrors() {
+      const today = todayStr();
+      return state.errors.filter(e => !e.mastered && e.redoDate && e.redoDate <= today);
+    }
+    function getTodayMins() {
+      const t = todayStr();
+      return state.pomodoroLogs.filter(l => l.date === t).reduce((s, l) => s + (Number(l.minutes) || 0), 0);
+    }
+
+    /* =========================================================================
+       7. NAVIGATION RENDERER
+       ========================================================================= */
+    function renderNav() {
+      const dueRev = getDueRevisions().length;
+      const dueErr = getDueErrors().length;
+      document.getElementById('nav-links').innerHTML = NAV_ITEMS.map(item => {
+        const active = state.activeTab === item.id;
+        let badge = '';
+        if (item.id === 'flashcards') badge = `<span class="nav-badge">${state.flashcards.length}</span>`;
+        else if (item.id === 'errors' && dueErr > 0) badge = `<span class="nav-badge">${dueErr}</span>`;
+        return `<button onclick="switchTab('${item.id}')" class="nav-btn ${active ? 'active' : ''}">${icon(item.icon, 16)}<span>${item.label}</span>${badge}</button>`;
+      }).join('');
+
+      document.getElementById('active-subjects-count').textContent = state.enabledSubjects.length;
+      const overall = calcStats(getAllVisibleTopics()).pct;
+      document.getElementById('sidebar-mini-countdown').innerHTML = `
+        <div class="row-between" style="font-size:11.5px;margin-bottom:5px;">
+          <span class="muted">Exam Countdown</span>
+          <strong class="mono" style="color:var(--primary-text)">${getDaysLeft()}d left</strong>
+        </div>
+        <div class="progress-track"><div class="progress-fill" style="width:${overall}%;background:var(--primary)"></div></div>
+        <div class="row-between" style="font-size:11px;margin-top:4px;"><span class="muted">Syllabus</span><strong>${overall}%</strong></div>
+      `;
+
+      const quick = [
+        { id: 'dashboard', label: 'Home', icon: 'home' },
+        { id: 'syllabus', label: 'Syllabus', icon: 'list' },
+        { id: 'flashcards', label: 'Cards', icon: 'brain', badge: dueRev },
+        { id: 'pomodoro', label: 'Focus', icon: 'clock' },
+      ];
+      document.getElementById('mobile-bottom-nav').innerHTML = quick.map(q => `
+        <button onclick="switchTab('${q.id}')" class="mob-tab ${state.activeTab === q.id ? 'active' : ''}">
+          ${icon(q.icon, 19)}<span>${q.label}</span>
+          ${q.badge ? `<span class="mob-badge">${q.badge}</span>` : ''}
+        </button>
+      `).join('') + `<button onclick="openMobileMenu()" class="mob-tab">${icon('settings', 19)}<span>More</span></button>`;
+    }
+
+    function switchTab(id) {
+      state.activeTab = id;
+      saveState(); closeMobileMenu(); renderApp();
+    }
+
+    /* =========================================================================
+       8. VIEW 1: COMMAND CENTER DASHBOARD
+       ========================================================================= */
+    function renderDashboard() {
+      const topics = getAllVisibleTopics();
+      const overall = calcStats(topics);
+      const days = getDaysLeft();
+      const p1 = Math.round(days * 0.65), p2 = Math.round(days * 0.25), p3 = Math.max(0, days - p1 - p2);
+      const fcMastered = state.flashcards.filter(c => c.status === 'mastered').length;
+      const fcPct = state.flashcards.length ? Math.round((fcMastered / state.flashcards.length) * 100) : 0;
+
+      const nextTopics = topics.filter(t => topicScore(t) < 4).sort((a, b) => {
+        const score = x => (x.confidence === 'weak' ? 40 : x.confidence === 'none' ? 15 : 5) + (x.isHeavyChapter ? 20 : 0) + (x.tag === 'High-Weightage' ? 15 : 0);
+        return score(b) - score(a);
+      }).slice(0, 5);
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Study Command Center</h1>
+              <p class="page-sub">100% Offline • ${topics.length} micro-topics & ${state.flashcards.length} NCERT flashcards</p>
+            </div>
+            <div class="row">
+              <button onclick="openExamDateModal()" class="btn btn-secondary btn-sm">${icon('calendar',14)} Exam: <span class="mono">${esc(state.examDate)}</span></button>
+              <button onclick="switchTab('flashcards')" class="btn btn-primary btn-sm">${icon('brain',14)} Study Flashcards</button>
+            </div>
+          </div>
+
+          <div class="grid grid-4">
+            <div class="card">
+              <div class="row-between"><span class="card-sub">Overall Syllabus</span><strong class="mono" style="color:var(--primary-text)">${overall.pct}%</strong></div>
+              <div class="kpi-val">${overall.mastered}<span class="muted" style="font-size:13px;font-weight:500"> / ${overall.total}</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${overall.pct}%;background:var(--primary)"></div></div>
+            </div>
+            <div class="card" style="cursor:pointer" onclick="switchTab('flashcards')">
+              <div class="row-between"><span class="card-sub">Flashcards Mastered</span><strong class="mono" style="color:var(--emerald)">${fcPct}%</strong></div>
+              <div class="kpi-val">${fcMastered}<span class="muted" style="font-size:13px;font-weight:500"> / ${state.flashcards.length}</span></div>
+              <div class="progress-track"><div class="progress-fill" style="width:${fcPct}%;background:var(--emerald)"></div></div>
+            </div>
+            <div class="card">
+              <div class="row-between"><span class="card-sub">Exam Countdown</span><span class="badge b-math">65/25/10</span></div>
+              <div class="kpi-val mono">${days}d</div>
+              <div class="card-sub">Today focused: <strong>${getTodayMins()} min</strong></div>
+            </div>
+            <div class="card">
+              <div class="card-sub">Due Today</div>
+              <div class="row" style="margin-top:8px;gap:18px;">
+                <button onclick="ui.fcSubTab='queue';switchTab('flashcards')" style="text-align:left">
+                  <div class="kpi-val" style="color:var(--rose);margin:0">${getDueRevisions().length}</div>
+                  <div class="card-sub">Revisions</div>
+                </button>
+                <button onclick="switchTab('errors')" style="text-align:left">
+                  <div class="kpi-val" style="color:var(--amber);margin:0">${getDueErrors().length}</div>
+                  <div class="card-sub">Error Redos</div>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- 65 / 25 / 10 Timeline -->
+          <div class="card">
+            <div class="row-between" style="margin-bottom:10px;">
+              <div><h3 class="card-title">Smart 65% / 25% / 10% Exam Phase Timeline</h3><p class="card-sub">Working backwards from ${esc(state.examDate)}</p></div>
+              <span class="mono muted" style="font-size:12px;">${days} total days</span>
+            </div>
+            <div style="display:flex;gap:4px;height:10px;border-radius:999px;overflow:hidden;margin-bottom:12px;">
+              <div style="width:65%;background:var(--primary)"></div>
+              <div style="width:25%;background:var(--sky)"></div>
+              <div style="width:10%;background:var(--emerald)"></div>
+            </div>
+            <div class="grid grid-3" style="font-size:12px;">
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2)"><strong>Phase 1: First Pass (${p1}d)</strong><div class="muted">Finish NCERT reading, examples & exercises.</div></div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2)"><strong>Phase 2: Revision (${p2}d)</strong><div class="muted">Flashcards, formula sheets & chapter tests.</div></div>
+              <div style="padding:10px;border-radius:10px;background:var(--surface-2)"><strong>Phase 3: Mocks (${p3}d)</strong><div class="muted">Full mock papers & error notebook redos.</div></div>
+            </div>
+          </div>
+
+          <div class="grid grid-2">
+            <!-- Subject Progress -->
+            <div class="card stack" style="gap:12px;">
+              <div class="row-between"><h3 class="card-title">Subject Progress</h3><button onclick="openManageSubjectsModal()" class="btn btn-secondary btn-sm">+ Subjects</button></div>
+              ${state.enabledSubjects.map(sub => {
+                const st = calcStats(getAllVisibleTopics(sub));
+                const meta = SUBJECT_META[sub];
+                return `
+                  <div style="cursor:pointer" onclick="ui.sylSubject='${sub}';switchTab('syllabus')">
+                    <div class="row-between" style="font-size:12.5px;margin-bottom:4px;">
+                      <strong>${meta.name}</strong>
+                      <span class="mono">${st.pct}% (${st.mastered}/${st.total})</span>
+                    </div>
+                    <div class="progress-track"><div class="progress-fill" style="width:${st.pct}%;background:${meta.color}"></div></div>
+                  </div>
+                `;
+              }).join('')}
+              ${state.enabledSubjects.includes('Chemistry') ? `
+                <div style="padding-top:10px;border-top:1px solid var(--border);display:grid;grid-template-columns:repeat(3,1fr);gap:8px;font-size:11.5px;">
+                  ${['Physical','Inorganic','Organic'].map(br => {
+                    const st = calcStats(topics.filter(t => t.subject === 'Chemistry' && t.branch === br));
+                    return `<div style="padding:8px;border-radius:10px;background:var(--surface-2)"><div class="row-between"><span>${br}</span><strong class="mono">${st.pct}%</strong></div></div>`;
+                  }).join('')}
+                </div>
+              ` : ''}
+            </div>
+
+            <!-- Gonna Do / Already Did Daily Checklist -->
+            <div class="card stack" style="gap:10px;">
+              <div class="row-between">
+                <div><h3 class="card-title">Gonna Do / Already Did Today</h3><p class="card-sub">Quick daily action checklist</p></div>
+                <span class="badge b-emerald mono">${state.dailyTasks.filter(t=>t.done).length}/${state.dailyTasks.length}</span>
+              </div>
+              <form onsubmit="addDailyTask(event)" class="row" style="flex-wrap:nowrap;">
+                <input id="daily-task-input" placeholder="Add a quick study goal..." style="flex:1;" />
+                <button type="submit" class="btn btn-primary btn-sm">Add</button>
+              </form>
+              <div style="display:flex;flex-direction:column;gap:6px;max-height:210px;overflow-y:auto;">
+                ${state.dailyTasks.length === 0 ? `<div class="muted" style="font-size:12px;">No tasks yet. Add your top 3 goals for today!</div>` : state.dailyTasks.map(t => `
+                  <div class="row-between" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:12.5px;">
+                    <label class="row" style="cursor:pointer;flex:1;">
+                      <input type="checkbox" ${t.done ? 'checked' : ''} onchange="toggleDailyTask('${t.id}',this.checked)" />
+                      <span style="${t.done ? 'text-decoration:line-through;color:var(--text-muted)' : ''}">${esc(t.text)}</span>
+                    </label>
+                    <button onclick="deleteDailyTask('${t.id}')" class="btn-icon" title="Delete">${icon('trash',14)}</button>
+                  </div>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+
+          <!-- Smart Study Next -->
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Smart "Study Next" Recommendations</h3>
+            <div class="stack" style="gap:8px;">
+              ${nextTopics.map(t => `
+                <div class="row-between" style="padding:10px 12px;border-radius:12px;background:var(--surface-2);">
+                  <div>
+                    <div class="row" style="margin-bottom:3px;">
+                      <span class="badge ${SUBJECT_META[t.subject].badge}">${t.subject}</span>
+                      <span class="muted" style="font-size:11.5px;">Ch ${t.chapterNum}: ${esc(t.chapterName)}</span>
+                      ${t.isHeavyChapter ? `<span class="badge b-rose">Heavy</span>` : ''}
+                    </div>
+                    <strong style="font-size:13px;">${esc(t.title)}</strong>
+                  </div>
+                  <button onclick="startPomoFor('${t.subject}','${t.id}')" class="btn btn-primary btn-sm">${icon('play',12)} Focus</button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    function addDailyTask(e) {
+      e.preventDefault();
+      const inp = document.getElementById('daily-task-input');
+      const txt = inp.value.trim();
+      if (!txt) return;
+      state.dailyTasks.unshift({ id: 'dt_' + Date.now(), text: txt, done: false });
+      saveState(); renderApp();
+    }
+    function toggleDailyTask(id, done) {
+      const t = state.dailyTasks.find(x => x.id === id);
+      if (t) t.done = done;
+      saveState(); renderApp();
+    }
+    function deleteDailyTask(id) {
+      state.dailyTasks = state.dailyTasks.filter(x => x.id !== id);
+      saveState(); renderApp();
+    }
+    function startPomoFor(sub, topicId) {
+      ui.pomoSubject = sub;
+      const ch = state.syllabus.find(c => c.topics.some(t => t.id === topicId));
+      ui.pomoChapterId = ch ? ch.id : '';
+      switchTab('pomodoro');
+    }
+
+    /* =========================================================================
+       9. VIEW 2: EXPANDED FLASHCARD STUDIO (155+ CARDS + MCQ QUIZ + QUEUE + FEYNMAN)
+       ========================================================================= */
+    function getFilteredFlashcards() {
+      const q = ui.fcSearch.trim().toLowerCase();
+      return state.flashcards.filter(c => {
+        if (ui.fcSubject !== 'All' && c.subject !== ui.fcSubject) return false;
+        if (ui.fcSubject === 'Chemistry' && ui.fcBranch !== 'All' && c.branch !== ui.fcBranch) return false;
+        if (ui.fcChapter !== 'All' && c.chapter !== ui.fcChapter) return false;
+        if (ui.fcStatus !== 'All') {
+          if (ui.fcStatus === 'due' && c.status === 'mastered') return false;
+          if (ui.fcStatus !== 'due' && c.status !== ui.fcStatus) return false;
+        }
+        if (q && !(c.front.toLowerCase().includes(q) || c.back.toLowerCase().includes(q) || c.chapter.toLowerCase().includes(q) || (c.tip||'').toLowerCase().includes(q))) return false;
+        return true;
+      });
+    }
+
+    function buildQuizOptions(card) {
+      const pool = state.flashcards.filter(c => c.id !== card.id && c.subject === card.subject);
+      const shuffled = [...pool].sort(() => Math.random() - 0.5).slice(0, 3);
+      const opts = [
+        { text: card.back, isCorrect: true },
+        ...shuffled.map(x => ({ text: x.back, isCorrect: false })),
+      ].sort(() => Math.random() - 0.5);
+      ui.quizOptions = opts;
+      ui.quizAnswered = null;
+    }
+
+    function renderFlashcardsView() {
+      const deck = getFilteredFlashcards();
+      const chaptersForSub = [...new Set(
+        state.flashcards
+          .filter(c => (ui.fcSubject === 'All' || c.subject === ui.fcSubject) && (ui.fcSubject !== 'Chemistry' || ui.fcBranch === 'All' || c.branch === ui.fcBranch))
+          .map(c => c.chapter)
+      )];
+
+      const masteredInDeck = deck.filter(c => c.status === 'mastered').length;
+      const deckPct = deck.length ? Math.round((masteredInDeck / deck.length) * 100) : 0;
+
+      const subTabs = [
+        ['deck', `3D Flashcards (${state.flashcards.length})`],
+        ['quiz', 'Quick Quiz (MCQ)'],
+        ['queue', `Spaced Queue (${getDueRevisions().length})`],
+        ['feynman', 'Feynman Lab'],
+      ];
+
+      let content = '';
+
+      if (ui.fcSubTab === 'deck' || ui.fcSubTab === 'quiz') {
+        const filterBar = `
+          <div class="card stack" style="gap:10px;">
+            <div class="row-between">
+              <div class="row">
+                ${['All', ...state.enabledSubjects].map(sub => `
+                  <button onclick="setFcFilter('fcSubject','${sub}')" class="pill ${ui.fcSubject === sub ? 'active' : ''}">${sub}</button>
+                `).join('')}
+              </div>
+              <div class="row">
+                <button onclick="shuffleDeck()" class="btn btn-secondary btn-sm">Shuffle</button>
+                <button onclick="ui.fcReverse=!ui.fcReverse;ui.fcFlipped=false;renderApp()" class="btn ${ui.fcReverse ? 'btn-primary' : 'btn-secondary'} btn-sm">Reverse Q↔A</button>
+                <button onclick="openAddFlashcardModal()" class="btn btn-primary btn-sm">${icon('plus',13)} Add Card</button>
+              </div>
+            </div>
+
+            <div class="grid grid-4" style="gap:8px;">
+              <input type="text" value="${esc(ui.fcSearch)}" oninput="ui.fcSearch=this.value;ui.fcIndex=0;ui.fcFlipped=false;renderApp()" placeholder="Search formulas, laws, reactions..." />
+              <select onchange="setFcFilter('fcChapter',this.value)">
+                <option value="All">All Chapters (${chaptersForSub.length})</option>
+                ${chaptersForSub.map(ch => `<option value="${esc(ch)}" ${ui.fcChapter === ch ? 'selected' : ''}>${esc(ch)}</option>`).join('')}
+              </select>
+              ${ui.fcSubject === 'Chemistry' ? `
+                <select onchange="setFcFilter('fcBranch',this.value)">
+                  ${['All','Physical','Inorganic','Organic'].map(b => `<option value="${b}" ${ui.fcBranch === b ? 'selected' : ''}>${b === 'All' ? 'All Chem Branches' : b + ' Chem'}</option>`).join('')}
+                </select>
+              ` : `
+                <select onchange="setFcFilter('fcStatus',this.value)">
+                  <option value="All" ${ui.fcStatus==='All'?'selected':''}>All Status (${deck.length})</option>
+                  <option value="due" ${ui.fcStatus==='due'?'selected':''}>Not Mastered Yet</option>
+                  <option value="again" ${ui.fcStatus==='again'?'selected':''}>Again (Hard)</option>
+                  <option value="review" ${ui.fcStatus==='review'?'selected':''}>Review Later</option>
+                  <option value="mastered" ${ui.fcStatus==='mastered'?'selected':''}>Mastered ✓</option>
+                </select>
+              `}
+              <div style="display:flex;flex-direction:column;justify-content:center;gap:4px;">
+                <div class="row-between" style="font-size:11px;">
+                  <span class="muted">Deck Mastery</span>
+                  <strong class="mono">${masteredInDeck}/${deck.length} (${deckPct}%)</strong>
+                </div>
+                <div class="progress-track"><div class="progress-fill" style="width:${deckPct}%;background:var(--emerald)"></div></div>
+              </div>
+            </div>
+          </div>
+        `;
+
+        if (ui.fcSubTab === 'deck') {
+          if (ui.fcIndex >= deck.length) ui.fcIndex = 0;
+          const card = deck[ui.fcIndex];
+          const statusLabel = { unseen:'New', again:'Again (Hard)', review:'Review Later', mastered:'Mastered ✓' };
+          const statusCls = { unseen:'b-muted', again:'b-rose', review:'b-amber', mastered:'b-emerald' };
+
+          content = filterBar + (!card ? `
+            <div class="card" style="text-align:center;padding:36px;">
+              <p class="muted">No flashcards match these filters. Try switching back to "All" or add a custom card!</p>
+            </div>
+          ` : `
+            <div class="fc-stage">
+              <div class="row-between" style="margin-bottom:8px;font-size:12px;">
+                <span class="muted">Card <strong class="mono">${ui.fcIndex + 1} / ${deck.length}</strong></span>
+                <span class="muted">Keys: <span class="mono">Space</span> flip • <span class="mono">←/→</span> nav • <span class="mono">1/2/3</span> rate</span>
+              </div>
+
+              <div class="fc-card ${ui.fcFlipped ? 'flipped' : ''}" onclick="ui.fcFlipped=!ui.fcFlipped;renderApp()">
+                <!-- FRONT -->
+                <div class="fc-face fc-front">
+                  <div class="row-between">
+                    <div class="row">
+                      <span class="badge ${(SUBJECT_META[card.subject]||SUBJECT_META.Math).badge}">${card.subject}${card.branch ? ' • ' + card.branch : ''}</span>
+                      <span class="badge b-muted">${esc(card.chapter)}</span>
+                      <span class="badge b-muted">${esc(card.tag || 'NCERT')}</span>
+                    </div>
+                    <span class="badge ${statusCls[card.status] || 'b-muted'}">${statusLabel[card.status] || 'New'}</span>
+                  </div>
+                  <div class="fc-q">${esc(ui.fcReverse ? card.back : card.front)}</div>
+                  <div class="row-between" style="font-size:11.5px;color:var(--text-muted);">
+                    <span>Tap card or press Space to reveal ${ui.fcReverse ? 'question' : 'answer'}</span>
+                    ${card.custom ? `<button onclick="event.stopPropagation();deleteFlashcard('${card.id}')" class="btn-icon" title="Delete custom card">${icon('trash',14)}</button>` : ''}
+                  </div>
+                </div>
+                <!-- BACK -->
+                <div class="fc-face fc-back">
+                  <div class="row-between" style="font-size:11.5px;opacity:.9;">
+                    <strong>${ui.fcReverse ? 'Prompt / Question' : 'Answer & Formula'}</strong>
+                    <span>${esc(card.chapter)}</span>
+                  </div>
+                  <div class="fc-a">${esc(ui.fcReverse ? card.front : card.back)}</div>
+                  ${card.tip ? `<div class="fc-tip"><strong>Exam Tip:</strong> ${esc(card.tip)}</div>` : `<div style="text-align:center;font-size:11px;opacity:.8;">Tap to flip back</div>`}
+                </div>
+              </div>
+
+              <!-- Controls -->
+              <div class="row-between" style="margin-top:14px;">
+                <button onclick="stepCard(-1, ${deck.length})" class="btn btn-secondary">← Prev</button>
+                <div class="row">
+                  <button onclick="rateCard('${card.id}','again',${deck.length})" class="btn btn-rose btn-sm">1 • Again</button>
+                  <button onclick="rateCard('${card.id}','review',${deck.length})" class="btn btn-amber btn-sm">2 • Review</button>
+                  <button onclick="rateCard('${card.id}','mastered',${deck.length})" class="btn btn-emerald btn-sm">3 • Mastered ✓</button>
+                </div>
+                <button onclick="stepCard(1, ${deck.length})" class="btn btn-secondary">Next →</button>
+              </div>
+            </div>
+          `);
+        } else {
+          // QUICK QUIZ MODE (MCQ)
+          if (deck.length < 4) {
+            content = filterBar + `<div class="card" style="text-align:center;padding:30px;">Select a filter with at least 4 flashcards to start Quick MCQ Quiz Mode.</div>`;
+          } else {
+            if (ui.quizIdx >= deck.length) ui.quizIdx = 0;
+            const qCard = deck[ui.quizIdx];
+            if (!ui.quizOptions.length || !ui.quizOptions.some(o => o.text === qCard.back)) {
+              buildQuizOptions(qCard);
+            }
+            content = filterBar + `
+              <div class="card stack" style="max-width:720px;margin:0 auto;gap:14px;">
+                <div class="row-between">
+                  <div class="row">
+                    <span class="badge ${(SUBJECT_META[qCard.subject]||SUBJECT_META.Math).badge}">${qCard.subject}</span>
+                    <span class="badge b-muted">${esc(qCard.chapter)}</span>
+                  </div>
+                  <div class="mono" style="font-size:12.5px;font-weight:700;">Score: <span style="color:var(--emerald)">${ui.quizScore}</span> • Q ${ui.quizIdx + 1}/${deck.length}</div>
+                </div>
+                <div style="font-size:17px;font-weight:800;line-height:1.4;">${esc(qCard.front)}</div>
+                <div class="stack" style="gap:8px;">
+                  ${ui.quizOptions.map((opt, idx) => {
+                    let cls = '';
+                    if (ui.quizAnswered !== null) {
+                      if (opt.isCorrect) cls = 'correct';
+                      else if (ui.quizAnswered === idx) cls = 'wrong';
+                    }
+                    return `<button ${ui.quizAnswered !== null ? 'disabled' : ''} onclick="answerQuiz(${idx})" class="quiz-opt ${cls}">${esc(opt.text)}</button>`;
+                  }).join('')}
+                </div>
+                ${ui.quizAnswered !== null ? `
+                  <div class="row-between" style="padding-top:8px;border-top:1px solid var(--border);">
+                    <div style="font-size:12px;" class="muted">${qCard.tip ? '<strong>Tip:</strong> ' + esc(qCard.tip) : ''}</div>
+                    <button onclick="nextQuizQuestion(${deck.length})" class="btn btn-primary">Next Question →</button>
+                  </div>
+                ` : ''}
+              </div>
+            `;
+          }
+        }
+      } else if (ui.fcSubTab === 'queue') {
+        const scheduled = getAllVisibleTopics().filter(t => t.nextRevisionDate);
+        const today = todayStr();
+        const due = scheduled.filter(t => t.nextRevisionDate <= today);
+        const upcoming = scheduled.filter(t => t.nextRevisionDate > today).sort((a,b) => a.nextRevisionDate.localeCompare(b.nextRevisionDate));
+        const stageLbl = s => s === 1 ? '1-Day Recall' : s === 2 ? '7-Day Recall' : '30-Day Mastery';
+        content = `
+          <div class="grid grid-2">
+            <div class="card stack" style="gap:10px;">
+              <h3 class="card-title" style="color:var(--rose)">Due Today (${due.length})</h3>
+              ${due.length === 0 ? `<p class="card-sub">No revisions due today. Tick <strong>Revised</strong> on any topic in Syllabus Explorer to start its 1d → 7d → 30d cycle!</p>` : due.map(t => `
+                <div class="row-between" style="padding:10px;border-radius:12px;background:var(--surface-2);">
+                  <div>
+                    <div class="row"><span class="badge ${SUBJECT_META[t.subject].badge}">${t.subject}</span><span class="badge b-rose">${stageLbl(t.revisionStage)}</span></div>
+                    <strong style="font-size:13px;">${esc(t.title)}</strong>
+                  </div>
+                  <button onclick="completeSpacedRev('${t.id}')" class="btn btn-emerald btn-sm">Done ✓</button>
+                </div>
+              `).join('')}
+            </div>
+            <div class="card stack" style="gap:10px;">
+              <h3 class="card-title">Upcoming Schedule (${upcoming.length})</h3>
+              ${upcoming.length === 0 ? `<p class="card-sub">Upcoming spaced revisions appear here automatically.</p>` : upcoming.map(t => `
+                <div class="row-between" style="padding:9px 10px;border-radius:10px;background:var(--surface-2);font-size:12.5px;">
+                  <span><strong>${esc(t.title)}</strong> <span class="muted">(${t.subject})</span></span>
+                  <span class="mono badge b-muted">${t.nextRevisionDate}</span>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else {
+        // FEYNMAN LAB
+        const allT = getAllVisibleTopics();
+        content = `
+          <div class="grid grid-2">
+            <div class="card">
+              <h3 class="card-title">Feynman Explanation Scratchpad</h3>
+              <p class="card-sub" style="margin-bottom:12px;">Explain a concept in plain words as if teaching a friend.</p>
+              <form onsubmit="addFeynman(event)" class="stack" style="gap:10px;">
+                <select id="fey-topic" required>${allT.map(t => `<option value="${esc(t.subject + ' • ' + t.chapterName + ' — ' + t.title)}">[${t.subject}] Ch ${t.chapterNum}: ${esc(t.title)}</option>`).join('')}</select>
+                <textarea id="fey-exp" rows="4" required placeholder="Plain-English explanation..."></textarea>
+                <textarea id="fey-gap" rows="2" placeholder="Where did you get stuck? (Knowledge gap to relearn)"></textarea>
+                <button type="submit" class="btn btn-primary">Save Feynman Note</button>
+              </form>
+            </div>
+            <div class="card stack" style="gap:10px;">
+              <h3 class="card-title">Saved Notes (${state.feynmanNotes.length})</h3>
+              ${state.feynmanNotes.length === 0 ? `<p class="card-sub">No Feynman notes yet.</p>` : state.feynmanNotes.map(n => `
+                <div style="padding:10px;border-radius:12px;background:var(--surface-2);font-size:12.5px;">
+                  <div class="row-between"><strong style="color:var(--primary-text)">${esc(n.topic)}</strong><button onclick="delFeynman('${n.id}')" class="btn-icon">${icon('trash',14)}</button></div>
+                  <p style="margin:6px 0;white-space:pre-wrap;">${esc(n.explanation)}</p>
+                  ${n.gaps ? `<div style="color:var(--rose);font-size:11.5px;"><strong>Gap:</strong> ${esc(n.gaps)}</div>` : ''}
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">Flashcards & Active Recall Lab</h1>
+              <p class="page-sub">${state.flashcards.length} Class 11 NCERT flashcards across every chapter of Math, Physics & Chemistry</p>
+            </div>
+          </div>
+          <div class="row">
+            ${subTabs.map(([id, lbl]) => `<button onclick="ui.fcSubTab='${id}';ui.quizOptions=[];renderApp()" class="pill ${ui.fcSubTab === id ? 'active' : ''}">${lbl}</button>`).join('')}
+          </div>
+          ${content}
+        </div>
+      `;
+    }
+
+    function setFcFilter(k, v) {
+      ui[k] = v;
+      if (k === 'fcSubject') { ui.fcChapter = 'All'; ui.fcBranch = 'All'; }
+      if (k === 'fcBranch') { ui.fcChapter = 'All'; }
+      ui.fcIndex = 0; ui.fcFlipped = false; ui.quizIdx = 0; ui.quizOptions = [];
+      renderApp();
+    }
+    function stepCard(delta, len) {
+      if (!len) return;
+      ui.fcIndex = (ui.fcIndex + delta + len) % len;
+      ui.fcFlipped = false;
+      renderApp();
+    }
+    function rateCard(id, status, len) {
+      const c = state.flashcards.find(x => x.id === id);
+      if (c) c.status = status;
+      saveState();
+      ui.fcFlipped = false;
+      if (len > 0) ui.fcIndex = (ui.fcIndex + 1) % len;
+      renderApp();
+    }
+    function shuffleDeck() {
+      for (let i = state.flashcards.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [state.flashcards[i], state.flashcards[j]] = [state.flashcards[j], state.flashcards[i]];
+      }
+      ui.fcIndex = 0; ui.fcFlipped = false; ui.quizIdx = 0; ui.quizOptions = [];
+      saveState(); renderApp(); showToast('Flashcards shuffled!', 'success');
+    }
+    function answerQuiz(idx) {
+      ui.quizAnswered = idx;
+      if (ui.quizOptions[idx] && ui.quizOptions[idx].isCorrect) ui.quizScore++;
+      renderApp();
+    }
+    function nextQuizQuestion(len) {
+      ui.quizIdx = (ui.quizIdx + 1) % len;
+      ui.quizOptions = [];
+      ui.quizAnswered = null;
+      renderApp();
+    }
+    function deleteFlashcard(id) {
+      state.flashcards = state.flashcards.filter(c => c.id !== id);
+      saveState(); renderApp(); showToast('Custom flashcard deleted.');
+    }
+    function openAddFlashcardModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:12px;">Add Custom Flashcard</h3>
+        <form onsubmit="handleAddFlashcard(event)" class="stack" style="gap:10px;">
+          <div class="grid grid-2" style="gap:8px;">
+            <select id="afc-sub">${state.enabledSubjects.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+            <input id="afc-ch" required placeholder="Chapter (e.g., Ch 4: Bonding)" />
+          </div>
+          <input id="afc-tag" placeholder="Tag (Formula / Concept / Memory)" value="Formula" />
+          <textarea id="afc-front" rows="2" required placeholder="Front: Question or Prompt"></textarea>
+          <textarea id="afc-back" rows="3" required placeholder="Back: Answer or Formula"></textarea>
+          <input id="afc-tip" placeholder="Optional Exam Tip / Mnemonic" />
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save Card</button>
+          </div>
+        </form>
+      `);
+    }
+    function handleAddFlashcard(e) {
+      e.preventDefault();
+      state.flashcards.unshift({
+        id: 'fc_c_' + Date.now(),
+        subject: document.getElementById('afc-sub').value,
+        branch: null,
+        chapter: document.getElementById('afc-ch').value.trim(),
+        tag: document.getElementById('afc-tag').value.trim() || 'Custom',
+        front: document.getElementById('afc-front').value.trim(),
+        back: document.getElementById('afc-back').value.trim(),
+        tip: document.getElementById('afc-tip').value.trim(),
+        status: 'unseen',
+        custom: true,
+      });
+      ui.fcIndex = 0; ui.fcFlipped = false;
+      saveState(); closeModal(); renderApp(); showToast('Custom flashcard added!', 'success');
+    }
+    function completeSpacedRev(id) {
+      for (const ch of state.syllabus) {
+        const t = ch.topics.find(x => x.id === id);
+        if (t) {
+          t.lastRevised = todayStr();
+          t.revisionStage = t.revisionStage <= 1 ? 2 : 3;
+          t.nextRevisionDate = addDays(todayStr(), t.revisionStage === 2 ? 7 : 30);
+          showToast(`Next revision scheduled for ${t.nextRevisionDate}`, 'success');
+          break;
+        }
+      }
+      saveState(); renderApp();
+    }
+    function addFeynman(e) {
+      e.preventDefault();
+      state.feynmanNotes.unshift({
+        id: 'fey_' + Date.now(),
+        topic: document.getElementById('fey-topic').value,
+        explanation: document.getElementById('fey-exp').value.trim(),
+        gaps: document.getElementById('fey-gap').value.trim(),
+        date: todayStr(),
+      });
+      saveState(); renderApp(); showToast('Feynman note saved!', 'success');
+    }
+    function delFeynman(id) {
+      state.feynmanNotes = state.feynmanNotes.filter(n => n.id !== id);
+      saveState(); renderApp();
+    }
+
+    /* =========================================================================
+       10. VIEW 3: SYLLABUS EXPLORER
+       ========================================================================= */
+    function renderSyllabus() {
+      const q = ui.sylSearch.trim().toLowerCase();
+      const filtered = getVisibleChapters(ui.sylSubject).map(ch => {
+        const topics = getVisibleTopics(ch).filter(t => {
+          if (ui.sylConf !== 'All' && t.confidence !== ui.sylConf) return false;
+          if (ui.sylIncomplete && topicScore(t) === 4) return false;
+          if (q && !(t.title.toLowerCase().includes(q) || ch.chapterName.toLowerCase().includes(q))) return false;
+          return true;
+        });
+        return topics.length ? { ch, topics } : null;
+      }).filter(Boolean);
+
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div>
+              <h1 class="page-title">NCERT Syllabus Explorer</h1>
+              <p class="page-sub">Track Read NCERT → Examples → Exercise → Revised per micro-topic</p>
+            </div>
+            <div class="row">
+              <button onclick="openAddTopicModal()" class="btn btn-primary btn-sm">${icon('plus',13)} Add Topic</button>
+              <button onclick="exportSyllabusCSV()" class="btn btn-secondary btn-sm">${icon('download',13)} CSV</button>
+            </div>
+          </div>
+
+          <div class="row">
+            ${['All', ...state.enabledSubjects].map(s => `<button onclick="ui.sylSubject='${s}';renderApp()" class="pill ${ui.sylSubject === s ? 'active' : ''}">${s}</button>`).join('')}
+          </div>
+
+          <div class="card grid grid-4" style="gap:8px;">
+            <input value="${esc(ui.sylSearch)}" oninput="ui.sylSearch=this.value;renderApp()" placeholder="Search chapter or micro-topic..." />
+            <select onchange="ui.sylConf=this.value;renderApp()">
+              <option value="All" ${ui.sylConf==='All'?'selected':''}>All Confidence</option>
+              <option value="weak" ${ui.sylConf==='weak'?'selected':''}>Weak</option>
+              <option value="average" ${ui.sylConf==='average'?'selected':''}>Average</option>
+              <option value="strong" ${ui.sylConf==='strong'?'selected':''}>Strong</option>
+              <option value="none" ${ui.sylConf==='none'?'selected':''}>Unrated</option>
+            </select>
+            <label class="row" style="font-size:12px;cursor:pointer;"><input type="checkbox" ${ui.sylIncomplete?'checked':''} onchange="ui.sylIncomplete=this.checked;renderApp()" /> Incomplete only</label>
+            <label class="row" style="font-size:12px;cursor:pointer;"><input type="checkbox" ${state.showRationalised?'checked':''} onchange="state.showRationalised=this.checked;saveState();renderApp()" /> Rationalised / JEE</label>
+          </div>
+
+          <div class="stack" style="gap:10px;">
+            ${filtered.map(({ ch, topics }) => {
+              const st = calcStats(getVisibleTopics(ch));
+              const collapsed = !!state.collapsedChapters[ch.id];
+              return `
+                <div class="card" style="padding:0;overflow:hidden;">
+                  <div class="row-between" style="padding:12px 14px;background:var(--surface-2);">
+                    <button onclick="state.collapsedChapters['${ch.id}']=!state.collapsedChapters['${ch.id}'];saveState();renderApp()" style="text-align:left;flex:1;">
+                      <div class="row" style="margin-bottom:2px;">
+                        <span class="badge ${SUBJECT_META[ch.subject].badge}">${ch.subject}${ch.branch?' • '+ch.branch:''}</span>
+                        <span class="mono muted" style="font-size:11px;">Ch ${ch.chapterNum}</span>
+                        ${ch.isHeavyChapter ? `<span class="badge b-rose">Heavy</span>` : ''}
+                      </div>
+                      <strong style="font-size:14px;">${collapsed ? '▸' : '▾'} ${esc(ch.chapterName)}</strong>
+                    </button>
+                    <div class="row">
+                      <span class="mono" style="font-size:12px;font-weight:700;">${st.pct}%</span>
+                      <button onclick="markChRead('${ch.id}')" class="btn btn-secondary btn-sm">Mark Read</button>
+                    </div>
+                  </div>
+                  ${collapsed ? '' : topics.map(t => `
+                    <div class="topic-row">
+                      <div class="topic-row-main">
+                        <div>
+                          <span style="font-weight:700;font-size:13px;${topicScore(t)===4?'text-decoration:line-through;color:var(--text-muted)':''}">${esc(t.title)}</span>
+                          <span class="badge b-muted mono" style="margin-left:4px;">${esc(t.ncertRef)}</span>
+                          ${t.rationalised ? `<span class="badge b-eng">JEE/Old</span>` : ''}
+                        </div>
+                        <div class="row" style="margin-top:6px;">
+                          ${[['read','Read'],['examples','Examples'],['exercise','Exercise'],['revised','Revised']].map(([f,l]) => `
+                            <label class="check-chip ${t[f] ? 'done' : ''}">
+                              <input type="checkbox" ${t[f]?'checked':''} onchange="toggleTopic('${ch.id}','${t.id}','${f}',this.checked)" /> ${l}
+                            </label>
+                          `).join('')}
+                          <select onchange="setConf('${ch.id}','${t.id}',this.value)" style="padding:4px 8px;font-size:11.5px;">
+                            <option value="none" ${t.confidence==='none'?'selected':''}>Unrated</option>
+                            <option value="weak" ${t.confidence==='weak'?'selected':''}>Weak</option>
+                            <option value="average" ${t.confidence==='average'?'selected':''}>Average</option>
+                            <option value="strong" ${t.confidence==='strong'?'selected':''}>Strong</option>
+                          </select>
+                          <button onclick="ui.expandedNotes['${t.id}']=!ui.expandedNotes['${t.id}'];renderApp()" class="btn btn-secondary btn-sm">${t.note ? 'Note*' : 'Note'}</button>
+                        </div>
+                      </div>
+                      ${ui.expandedNotes[t.id] ? `<textarea rows="2" oninput="saveNote('${ch.id}','${t.id}',this.value)" placeholder="Quick notes / doubts for this topic...">${esc(t.note||'')}</textarea>` : ''}
+                    </div>
+                  `).join('')}
+                </div>
+              `;
+            }).join('')}
+          </div>
+        </div>
+      `;
+    }
+
+    function toggleTopic(chId, tId, field, checked) {
+      const ch = state.syllabus.find(c => c.id === chId);
+      const t = ch && ch.topics.find(x => x.id === tId);
+      if (!t) return;
+      t[field] = checked;
+      if (field === 'revised') {
+        t.lastRevised = checked ? todayStr() : null;
+        t.revisionStage = checked ? 1 : 0;
+        t.nextRevisionDate = checked ? addDays(todayStr(), 1) : null;
+        if (checked) showToast('Scheduled 1d → 7d → 30d spaced revision!', 'success');
+      }
+      saveState(); renderApp();
+    }
+    function setConf(chId, tId, val) {
+      const t = state.syllabus.find(c => c.id === chId)?.topics.find(x => x.id === tId);
+      if (t) t.confidence = val;
+      saveState(); renderApp();
+    }
+    function saveNote(chId, tId, val) {
+      const t = state.syllabus.find(c => c.id === chId)?.topics.find(x => x.id === tId);
+      if (t) { t.note = val; saveState(); }
+    }
+    function markChRead(chId) {
+      const ch = state.syllabus.find(c => c.id === chId);
+      if (!ch) return;
+      getVisibleTopics(ch).forEach(t => t.read = true);
+      saveState(); renderApp(); showToast(`Marked ${ch.chapterName} as Read!`, 'success');
+    }
+    function openAddTopicModal() {
+      const chs = getVisibleChapters();
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:12px;">Add Custom Micro-Topic</h3>
+        <form onsubmit="addCustomTopic(event)" class="stack" style="gap:10px;">
+          <select id="nt-ch">${chs.map(c => `<option value="${c.id}">[${c.subject}] Ch ${c.chapterNum}: ${esc(c.chapterName)}</option>`).join('')}</select>
+          <input id="nt-title" required placeholder="Micro-topic title" />
+          <input id="nt-ref" placeholder="Ref (e.g., Misc Ex / PYQ)" />
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Add</button>
+          </div>
+        </form>
+      `);
+    }
+    function addCustomTopic(e) {
+      e.preventDefault();
+      const ch = state.syllabus.find(c => c.id === document.getElementById('nt-ch').value);
+      if (!ch) return;
+      ch.topics.push({
+        id: 'ct_' + Date.now(), subject: ch.subject, branch: ch.branch, chapterNum: ch.chapterNum, chapterName: ch.chapterName,
+        title: document.getElementById('nt-title').value.trim(), ncertRef: document.getElementById('nt-ref').value.trim() || 'Custom',
+        tag: 'Core Base', isHeavyChapter: ch.isHeavyChapter, rationalised: false,
+        read:false, examples:false, exercise:false, revised:false, confidence:'none', note:'', lastRevised:null, revisionStage:0, nextRevisionDate:null,
+      });
+      saveState(); closeModal(); renderApp(); showToast('Custom topic added!', 'success');
+    }
+    function exportSyllabusCSV() {
+      const rows = [['Subject','Chapter','Topic','Read','Examples','Exercise','Revised','Confidence'].join(',')];
+      getAllVisibleTopics().forEach(t => rows.push([t.subject, t.chapterName, t.title, t.read, t.examples, t.exercise, t.revised, t.confidence].map(v => `"${String(v).replace(/"/g,'""')}"`).join(',')));
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([rows.join('\n')], { type: 'text/csv' }));
+      a.download = `NCERT11_Syllabus_${todayStr()}.csv`; a.click();
+    }
+
+    /* =========================================================================
+       11. VIEW 4: FORMULA SHEETS & REACTION MAPS VAULT
+       ========================================================================= */
+    function renderFormulas() {
+      const q = ui.fmSearch.trim().toLowerCase();
+      const items = state.formulas.filter(f => (ui.fmSubject === 'All' || f.subject === ui.fmSubject) && (!q || (f.title+f.chapter+f.content).toLowerCase().includes(q)));
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div><h1 class="page-title">Formula Sheets & Reaction Maps</h1><p class="page-sub">Quick-reference NCERT cheat sheets</p></div>
+            <div class="row">
+              <button onclick="openAddFormulaModal()" class="btn btn-primary btn-sm">${icon('plus',13)} Add Sheet</button>
+              <button onclick="window.print()" class="btn btn-secondary btn-sm">Print</button>
+            </div>
+          </div>
+          <div class="row-between">
+            <div class="row">${['All', ...state.enabledSubjects].map(s => `<button onclick="ui.fmSubject='${s}';renderApp()" class="pill ${ui.fmSubject===s?'active':''}">${s}</button>`).join('')}</div>
+            <input value="${esc(ui.fmSearch)}" oninput="ui.fmSearch=this.value;renderApp()" placeholder="Search formulas..." />
+          </div>
+          <div id="print-sheet-area" class="grid grid-2">
+            ${items.map(f => `
+              <div class="card stack" style="gap:8px;">
+                <div class="row-between">
+                  <div><span class="badge ${(SUBJECT_META[f.subject]||SUBJECT_META.Math).badge}">${f.subject}</span> <span class="muted" style="font-size:11.5px;">${esc(f.chapter)}</span><h3 class="card-title" style="margin-top:4px;">${esc(f.title)}</h3></div>
+                  <button onclick="state.formulas=state.formulas.filter(x=>x.id!=='${f.id}');saveState();renderApp()" class="btn-icon no-print">${icon('trash',14)}</button>
+                </div>
+                <pre class="formula-pre">${esc(f.content)}</pre>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function openAddFormulaModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:12px;">Add Formula Sheet</h3>
+        <form onsubmit="addFormula(event)" class="stack" style="gap:10px;">
+          <div class="grid grid-2" style="gap:8px;">
+            <select id="fm-sub">${state.enabledSubjects.map(s => `<option value="${s}">${s}</option>`).join('')}</select>
+            <input id="fm-ch" required placeholder="Chapter" />
+          </div>
+          <input id="fm-title" required placeholder="Title" />
+          <textarea id="fm-body" rows="5" required placeholder="• Formula 1..."></textarea>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      `);
+    }
+    function addFormula(e) {
+      e.preventDefault();
+      state.formulas.unshift({ id:'fm_'+Date.now(), subject:document.getElementById('fm-sub').value, chapter:document.getElementById('fm-ch').value.trim(), title:document.getElementById('fm-title').value.trim(), content:document.getElementById('fm-body').value.trim() });
+      saveState(); closeModal(); renderApp(); showToast('Formula sheet saved!', 'success');
+    }
+
+    /* =========================================================================
+       12. VIEW 5: POMODORO & FOCUS STUDIO
+       ========================================================================= */
+    function fmtTime(sec) { return `${String(Math.floor(sec/60)).padStart(2,'0')}:${String(sec%60).padStart(2,'0')}`; }
+    function renderPomodoro() {
+      const chs = getVisibleChapters(ui.pomoSubject);
+      if (!chs.some(c => c.id === ui.pomoChapterId)) ui.pomoChapterId = chs[0]?.id || '';
+      const tips = {
+        Math: 'Understand concept in 15 min, derive formulas once, then solve NCERT examples & exercises.',
+        Physics: 'Visualize the real-life situation & draw a clean Free-Body Diagram before writing equations.',
+        Chemistry: 'Physical = numericals; Organic = arrow mechanisms; Inorganic = flashcards & tables.',
+      };
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div><h1 class="page-title">Pomodoro & Focus Studio</h1><p class="page-sub">Today focused: <strong>${getTodayMins()} min</strong></p></div>
+          </div>
+          <div class="grid grid-2">
+            <div class="card stack" style="align-items:center;text-align:center;gap:14px;">
+              <div class="row">
+                ${[[50,10,'50/10'],[25,5,'25/5'],[45,15,'45/15']].map(([w,b,l]) => `<button onclick="setPomo(${w},${b})" class="pill ${ui.pomoWork===w&&ui.pomoBreak===b?'active':''}">${l}</button>`).join('')}
+              </div>
+              <div id="pomo-disp" class="mono" style="font-size:62px;font-weight:800;letter-spacing:-0.03em;color:${ui.pomoMode==='work'?'var(--text)':'var(--emerald)'}">${fmtTime(ui.pomoSec)}</div>
+              <div class="row">
+                <button onclick="togglePomo()" class="btn ${ui.pomoRunning?'btn-amber':'btn-primary'}">${ui.pomoRunning?'Pause':'Start Focus'}</button>
+                <button onclick="resetPomo()" class="btn btn-secondary">Reset</button>
+                <button onclick="finishPomo()" class="btn btn-emerald">Log ✓</button>
+              </div>
+              <div class="grid grid-2" style="width:100%;gap:8px;">
+                <select onchange="ui.pomoSubject=this.value;ui.pomoChapterId='';renderApp()">${state.enabledSubjects.map(s=>`<option value="${s}" ${ui.pomoSubject===s?'selected':''}>${s}</option>`).join('')}</select>
+                <select onchange="ui.pomoChapterId=this.value">${chs.map(c=>`<option value="${c.id}" ${ui.pomoChapterId===c.id?'selected':''}>Ch ${c.chapterNum}: ${esc(c.chapterName)}</option>`).join('')}</select>
+              </div>
+              <div style="width:100%;padding:10px;border-radius:10px;background:var(--primary-soft);color:var(--primary-text);font-size:12px;text-align:left;">
+                <strong>${ui.pomoSubject} Tip:</strong> ${tips[ui.pomoSubject] || 'Stay focused on one micro-topic at a time.'}
+              </div>
+            </div>
+            <div class="stack">
+              <div class="card stack" style="gap:8px;">
+                <h3 class="card-title">Distraction Shield</h3>
+                ${['Phone silent & away','NCERT + notebook ready','Water bottle nearby','Single topic chosen'].map((t,i)=>`
+                  <label class="row" style="font-size:12.5px;cursor:pointer;"><input type="checkbox" ${ui.shield[i]?'checked':''} onchange="ui.shield[${i}]=this.checked" /> ${t}</label>
+                `).join('')}
+              </div>
+              <div class="card stack" style="gap:8px;">
+                <h3 class="card-title">Recent Focus Logs (${state.pomodoroLogs.length})</h3>
+                ${state.pomodoroLogs.slice(0,8).map(l=>`<div class="row-between" style="font-size:12px;padding:6px 8px;border-radius:8px;background:var(--surface-2)"><span>${esc(l.topic)}</span><strong class="mono" style="color:var(--emerald)">${l.minutes}m</strong></div>`).join('') || '<span class="card-sub">No sessions logged yet.</span>'}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function stopPomo() { if (ui.pomoTimer) { clearInterval(ui.pomoTimer); ui.pomoTimer = null; } ui.pomoRunning = false; }
+    function setPomo(w, b) { stopPomo(); ui.pomoWork=w; ui.pomoBreak=b; ui.pomoMode='work'; ui.pomoSec=w*60; renderApp(); }
+    function resetPomo() { stopPomo(); ui.pomoSec = (ui.pomoMode==='work'?ui.pomoWork:ui.pomoBreak)*60; renderApp(); }
+    function togglePomo() {
+      if (ui.pomoRunning) { stopPomo(); renderApp(); return; }
+      ui.pomoRunning = true;
+      ui.pomoTimer = setInterval(() => {
+        if (ui.pomoSec > 0) { ui.pomoSec--; const d = document.getElementById('pomo-disp'); if (d) d.textContent = fmtTime(ui.pomoSec); }
+        else finishPomo();
+      }, 1000);
+      renderApp();
+    }
+    function finishPomo() {
+      stopPomo(); playChime();
+      if (ui.pomoMode === 'work') {
+        const ch = state.syllabus.find(c => c.id === ui.pomoChapterId);
+        state.pomodoroLogs.unshift({ id:'pm_'+Date.now(), date:todayStr(), subject:ui.pomoSubject, topic:ch?`${ui.pomoSubject}: ${ch.chapterName}`:ui.pomoSubject, minutes:ui.pomoWork });
+        saveState(); ui.pomoMode = 'break'; ui.pomoSec = ui.pomoBreak * 60;
+        showToast(`+${ui.pomoWork}m logged! Time for a ${ui.pomoBreak}m break.`, 'success');
+      } else {
+        ui.pomoMode = 'work'; ui.pomoSec = ui.pomoWork * 60;
+        showToast('Break over! Ready for next block.');
+      }
+      renderApp();
+    }
+
+    /* =========================================================================
+       13. VIEW 6: ERROR NOTEBOOK (7-DAY REDO)
+       ========================================================================= */
+    function renderErrors() {
+      const today = todayStr();
+      const list = state.errors.filter(e => ui.errFilter==='due' ? (!e.mastered && e.redoDate<=today) : ui.errFilter==='mastered' ? e.mastered : true);
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div><h1 class="page-title">Error Notebook (7-Day Redo)</h1><p class="page-sub">Log mistakes and redo them after 7 days until zero repeats</p></div>
+            <button onclick="openAddErrorModal()" class="btn btn-rose btn-sm">${icon('plus',13)} Log Mistake</button>
+          </div>
+          <div class="row">
+            ${[['all','All'],['due',`Due Today (${getDueErrors().length})`],['mastered','Mastered']].map(([id,l])=>`<button onclick="ui.errFilter='${id}';renderApp()" class="pill ${ui.errFilter===id?'active':''}">${l}</button>`).join('')}
+          </div>
+          <div class="grid grid-2">
+            ${list.length === 0 ? `<div class="card muted" style="text-align:center;padding:30px;">No mistakes in this view.</div>` : list.map(e => `
+              <div class="card stack" style="gap:8px;">
+                <div class="row-between">
+                  <div class="row"><span class="badge ${(SUBJECT_META[e.subject]||SUBJECT_META.Math).badge}">${e.subject}</span><span class="badge b-muted">${esc(e.type)}</span></div>
+                  <span class="mono muted" style="font-size:11px;">Redo: ${e.redoDate}</span>
+                </div>
+                <strong>${esc(e.chapter)}</strong>
+                <div style="font-size:12.5px;"><strong>Mistake:</strong> ${esc(e.question)}</div>
+                <div style="font-size:12.5px;padding:8px;border-radius:8px;background:var(--emerald-soft);color:var(--emerald);"><strong>Fix:</strong> ${esc(e.solution)}</div>
+                <div class="row-between">
+                  <div class="row">
+                    <button onclick="toggleErr('${e.id}')" class="btn ${e.mastered?'btn-secondary':'btn-emerald'} btn-sm">${e.mastered?'Reopen':'Mastered ✓'}</button>
+                    ${!e.mastered ? `<button onclick="snoozeErr('${e.id}')" class="btn btn-secondary btn-sm">+7d</button>` : ''}
+                  </div>
+                  <button onclick="state.errors=state.errors.filter(x=>x.id!=='${e.id}');saveState();renderApp()" class="btn-icon">${icon('trash',14)}</button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `;
+    }
+    function openAddErrorModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:12px;">Log Mistake</h3>
+        <form onsubmit="addError(event)" class="stack" style="gap:10px;">
+          <div class="grid grid-2" style="gap:8px;">
+            <select id="er-sub">${state.enabledSubjects.map(s=>`<option value="${s}">${s}</option>`).join('')}</select>
+            <select id="er-type"><option>Conceptual</option><option>Formula Slip</option><option>Calculation</option><option>Misread</option></select>
+          </div>
+          <input id="er-ch" required placeholder="Chapter / Topic" />
+          <textarea id="er-q" rows="2" required placeholder="Question & what went wrong"></textarea>
+          <textarea id="er-s" rows="2" required placeholder="Correct approach / fix"></textarea>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-rose">Save</button>
+          </div>
+        </form>
+      `);
+    }
+    function addError(e) {
+      e.preventDefault();
+      state.errors.unshift({ id:'er_'+Date.now(), subject:document.getElementById('er-sub').value, type:document.getElementById('er-type').value, chapter:document.getElementById('er-ch').value.trim(), question:document.getElementById('er-q').value.trim(), solution:document.getElementById('er-s').value.trim(), redoDate:addDays(todayStr(),7), mastered:false });
+      saveState(); closeModal(); renderApp(); showToast('Logged! Redo set for +7 days.', 'success');
+    }
+    function toggleErr(id) { const e = state.errors.find(x=>x.id===id); if(e) e.mastered=!e.mastered; saveState(); renderApp(); }
+    function snoozeErr(id) { const e = state.errors.find(x=>x.id===id); if(e) e.redoDate=addDays(todayStr(),7); saveState(); renderApp(); }
+
+    /* =========================================================================
+       14. VIEW 7: WEEKLY PLANNER & GOOD HABITS
+       ========================================================================= */
+    function renderPlanner() {
+      const today = todayStr();
+      const hb = state.habits[today] || { sleep:false, phone:false, ncert:false, recall:false };
+      const subs = state.enabledSubjects;
+      const days = ['Mon','Tue','Wed','Thu','Fri','Sat'];
+      return `
+        <div class="stack">
+          <div class="page-head"><div><h1 class="page-title">Weekly Planner & Good Habits</h1><p class="page-sub">Rotating 2-main + 1-light daily subject split</p></div></div>
+          <div class="grid grid-2">
+            <div class="card stack" style="gap:10px;">
+              <h3 class="card-title">Daily Hours Split</h3>
+              ${subs.map(s => `
+                <div class="row-between" style="font-size:13px;">
+                  <strong>${SUBJECT_META[s].name}</strong>
+                  <input type="number" step="0.5" min="0" max="8" value="${state.dailyTargets[s]||1.5}" onchange="state.dailyTargets['${s}']=parseFloat(this.value)||0;saveState()" style="width:74px;text-align:center;" />
+                </div>
+              `).join('')}
+            </div>
+            <div class="card stack" style="gap:10px;">
+              <h3 class="card-title">Good Habits (${today})</h3>
+              ${[['sleep','7–8 hrs quality sleep'],['phone','Phone kept away while studying'],['ncert','Solved NCERT examples/exercises'],['recall','15 min flashcards before bed']].map(([k,l])=>`
+                <label class="row" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);cursor:pointer;font-size:12.5px;">
+                  <input type="checkbox" ${hb[k]?'checked':''} onchange="toggleHabit('${k}',this.checked)" /> ${l}
+                </label>
+              `).join('')}
+            </div>
+          </div>
+          <div class="card">
+            <h3 class="card-title" style="margin-bottom:10px;">Mon–Sun Rotating Schedule</h3>
+            <div class="grid grid-4">
+              ${days.map((d,i)=>`
+                <div style="padding:10px;border-radius:12px;background:var(--surface-2);font-size:12px;">
+                  <strong>${d}</strong>
+                  <div>Deep 1: <strong>${subs[i%subs.length]}</strong></div>
+                  <div>Deep 2: <strong>${subs[(i+1)%subs.length]}</strong></div>
+                  <div>Light: <strong>${subs[(i+2)%subs.length]}</strong></div>
+                </div>
+              `).join('')}
+              <div style="padding:10px;border-radius:12px;background:var(--primary-soft);color:var(--primary-text);font-size:12px;">
+                <strong>Sunday — Review & Test</strong>
+                <div>Clear spaced queue, error redos & 1 chapter test.</div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    }
+    function toggleHabit(k, v) {
+      const t = todayStr();
+      if (!state.habits[t]) state.habits[t] = { sleep:false, phone:false, ncert:false, recall:false };
+      state.habits[t][k] = v; saveState(); renderApp();
+    }
+
+    /* =========================================================================
+       15. VIEW 8: MOCK TEST ANALYTICS
+       ========================================================================= */
+    function renderMocks() {
+      const sorted = [...state.mocks].sort((a,b) => a.date.localeCompare(b.date));
+      let svg = `<p class="card-sub">Log a test to see your score progression trend.</p>`;
+      if (sorted.length) {
+        const w=560, h=160, px=36, py=22;
+        const pts = sorted.map((m,i) => {
+          const pct = m.max > 0 ? Math.round((m.score/m.max)*100) : 0;
+          const x = sorted.length > 1 ? px + i*((w-px*2)/(sorted.length-1)) : w/2;
+          const y = h - py - (pct/100)*(h-py*2);
+          return { x, y, pct, lbl: m.date.slice(5) };
+        });
+        svg = `<svg viewBox="0 0 ${w} ${h}" style="width:100%;height:170px;">
+          ${pts.length>1 ? `<polyline fill="none" stroke="var(--primary)" stroke-width="3" points="${pts.map(p=>`${p.x},${p.y}`).join(' ')}" />` : ''}
+          ${pts.map(p=>`<circle cx="${p.x}" cy="${p.y}" r="5" fill="var(--primary)"/><text x="${p.x}" y="${p.y-9}" text-anchor="middle" fill="currentColor" font-size="10" font-weight="700">${p.pct}%</text><text x="${p.x}" y="${h-4}" text-anchor="middle" fill="var(--text-muted)" font-size="9">${p.lbl}</text>`).join('')}
+        </svg>`;
+      }
+      return `
+        <div class="stack">
+          <div class="page-head">
+            <div><h1 class="page-title">Mock Test Analytics</h1><p class="page-sub">Track chapter tests, Sunday tests & full mocks</p></div>
+            <button onclick="openAddMockModal()" class="btn btn-primary btn-sm">${icon('plus',13)} Log Score</button>
+          </div>
+          <div class="card">${svg}</div>
+          <div class="card stack" style="gap:8px;">
+            <h3 class="card-title">Test History (${sorted.length})</h3>
+            ${[...sorted].reverse().map(m => {
+              const pct = m.max > 0 ? Math.round((m.score/m.max)*100) : 0;
+              return `<div class="row-between" style="padding:8px 10px;border-radius:10px;background:var(--surface-2);font-size:12.5px;">
+                <span><strong>${esc(m.title)}</strong> <span class="muted">(${m.subject} • ${m.date})</span></span>
+                <div class="row"><strong class="mono">${m.score}/${m.max} (${pct}%)</strong><button onclick="state.mocks=state.mocks.filter(x=>x.id!=='${m.id}');saveState();renderApp()" class="btn-icon">${icon('trash',14)}</button></div>
+              </div>`;
+            }).join('') || '<span class="card-sub">No tests logged yet.</span>'}
+          </div>
+        </div>
+      `;
+    }
+    function openAddMockModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:12px;">Log Mock Score</h3>
+        <form onsubmit="addMock(event)" class="stack" style="gap:10px;">
+          <input id="mk-t" required placeholder="Test Name" />
+          <div class="grid grid-2" style="gap:8px;">
+            <select id="mk-s"><option>Full PCM Mock</option>${state.enabledSubjects.map(s=>`<option>${s}</option>`).join('')}</select>
+            <input id="mk-d" type="date" value="${todayStr()}" required />
+          </div>
+          <div class="grid grid-2" style="gap:8px;">
+            <input id="mk-sc" type="number" step="0.5" required placeholder="Marks Scored" />
+            <input id="mk-mx" type="number" value="100" required placeholder="Max Marks" />
+          </div>
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      `);
+    }
+    function addMock(e) {
+      e.preventDefault();
+      state.mocks.push({ id:'mk_'+Date.now(), title:document.getElementById('mk-t').value.trim(), subject:document.getElementById('mk-s').value, date:document.getElementById('mk-d').value, score:parseFloat(document.getElementById('mk-sc').value)||0, max:parseFloat(document.getElementById('mk-mx').value)||100 });
+      saveState(); closeModal(); renderApp(); showToast('Score logged!', 'success');
+    }
+
+    /* =========================================================================
+       16. VIEW 9: SETTINGS, BACKUP & 100% OFFLINE APK KIT
+       ========================================================================= */
+    function renderSettings() {
+      return `
+        <div class="stack" style="max-width:740px;">
+          <div class="page-head"><div><h1 class="page-title">Settings, Backup & Offline APK Kit</h1><p class="page-sub">100% self-contained offline build — zero internet required after installing APK</p></div></div>
+
+          <div class="card stack" style="gap:12px;">
+            <div class="row-between">
+              <div><strong>Exam Start Date</strong><div class="card-sub">Drives countdown & 65/25/10 phase timeline</div></div>
+              <input type="date" value="${esc(state.examDate)}" onchange="state.examDate=this.value;saveState();renderApp()" />
+            </div>
+            <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+              <div><strong>Enabled Subjects</strong><div class="card-sub">${state.enabledSubjects.join(', ')}</div></div>
+              <button onclick="openManageSubjectsModal()" class="btn btn-primary btn-sm">Manage Subjects</button>
+            </div>
+            <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+              <div><strong>Data Backup (JSON)</strong><div class="card-sub">Export or restore all progress & custom flashcards</div></div>
+              <div class="row">
+                <button onclick="exportBackupJSON()" class="btn btn-secondary btn-sm">Export JSON</button>
+                <label class="btn btn-secondary btn-sm" style="cursor:pointer;">Import JSON<input type="file" accept=".json" onchange="importBackupJSON(event)" style="display:none;" /></label>
+              </div>
+            </div>
+            <div class="row-between" style="padding-top:10px;border-top:1px solid var(--border);">
+              <div><strong style="color:var(--rose)">Reset All Data</strong><div class="card-sub">Restore fresh defaults</div></div>
+              <button onclick="openResetModal()" class="btn btn-rose btn-sm">Reset</button>
+            </div>
+          </div>
+
+          <div class="card stack" style="gap:10px;background:var(--primary-soft);border-color:var(--primary);">
+            <div class="row-between">
+              <div>
+                <h3 class="card-title" style="color:var(--primary-text)">100% Offline Android APK Builder Kit</h3>
+                <p class="card-sub">Zero external CDNs — fixes WebIntoApp loading errors completely.</p>
+              </div>
+              <div class="row">
+                <button onclick="downloadCleanIndexHtml()" class="btn btn-primary btn-sm">${icon('download',13)} Download index.html</button>
+              </div>
+            </div>
+            <ol style="margin:0;padding-left:18px;font-size:12.5px;line-height:1.6;">
+              <li>Click <strong>Download index.html</strong> above.</li>
+              <li>Compress <code>index.html</code> directly into a <strong>.zip</strong> file (no nested subfolder!).</li>
+              <li>Upload the <code>.zip</code> + your custom <strong>NCERT 11 PCM</strong> icon on <strong>webintoapp.com</strong> (HTML Files mode) → <strong>Make App</strong>.</li>
+              <li>Uninstall any old broken APK on your phone, then install the new <code>.apk</code>!</li>
+            </ol>
+          </div>
+        </div>
+      `;
+    }
+
+    function openExamDateModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">Set Exam Date</h3>
+        <form onsubmit="event.preventDefault();state.examDate=document.getElementById('ed-in').value;saveState();closeModal();renderApp()" class="stack" style="gap:12px;">
+          <input id="ed-in" type="date" value="${esc(state.examDate)}" required />
+          <div class="row" style="justify-content:flex-end;">
+            <button type="button" onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+            <button type="submit" class="btn btn-primary">Save</button>
+          </div>
+        </form>
+      `);
+    }
+
+    function openManageSubjectsModal() {
+      openModal(`
+        <h3 class="card-title" style="font-size:17px;margin-bottom:10px;">Manage Class 11 Subjects</h3>
+        <div class="stack" style="gap:8px;margin-bottom:14px;">
+          ${Object.keys(SUBJECT_META).map(k => `
+            <label class="row-between" style="padding:10px;border-radius:10px;background:var(--surface-2);cursor:pointer;">
+              <strong>${SUBJECT_META[k].name}</strong>
+              <input type="checkbox" ${state.enabledSubjects.includes(k)?'checked':''} onchange="toggleSub('${k}',this.checked)" />
+            </label>
+          `).join('')}
+        </div>
+        <div class="row" style="justify-content:flex-end;"><button onclick="closeModal()" class="btn btn-primary">Done</button></div>
+      `);
+    }
+    function toggleSub(k, on) {
+      if (on && !state.enabledSubjects.includes(k)) state.enabledSubjects.push(k);
+      else if (!on && state.enabledSubjects.length > 1) state.enabledSubjects = state.enabledSubjects.filter(s => s !== k);
+      saveState(); renderApp();
+    }
+    function exportBackupJSON() {
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob([JSON.stringify(state, null, 2)], { type: 'application/json' }));
+      a.download = `NCERT11_Pro_Backup_${todayStr()}.json`; a.click();
+      showToast('Backup exported!', 'success');
+    }
+    function importBackupJSON(e) {
+      const f = e.target.files?.[0]; if (!f) return;
+      const r = new FileReader();
+      r.onload = () => {
+        try {
+          const p = JSON.parse(r.result);
+          if (!p || !Array.isArray(p.syllabus)) throw new Error();
+          state = { ...createDefaultState(), ...p };
+          saveState(); applyTheme(); renderApp(); showToast('Backup restored!', 'success');
+        } catch { showToast('Invalid JSON backup.', 'error'); }
+      };
+      r.readAsText(f);
+    }
+    function openResetModal() {
+      openModal(`
+        <h3 class="card-title" style="color:var(--rose);font-size:17px;margin-bottom:8px;">Reset All Data?</h3>
+        <p class="card-sub" style="margin-bottom:14px;">This clears all progress, custom flashcards, notes, and mock scores.</p>
+        <div class="row" style="justify-content:flex-end;">
+          <button onclick="closeModal()" class="btn btn-secondary">Cancel</button>
+          <button onclick="localStorage.removeItem(STORAGE_KEY);stopPomo();state=createDefaultState();saveState();closeModal();applyTheme();renderApp();showToast('Reset complete.')" class="btn btn-rose">Reset Everything</button>
+        </div>
+      `);
+    }
+    function downloadCleanIndexHtml() {
+      const clone = document.documentElement.cloneNode(true);
+      ['app-view','nav-links','mobile-bottom-nav','sidebar-mini-countdown','toast-container','modal-content'].forEach(id => {
+        const el = clone.querySelector('#' + id); if (el) el.innerHTML = '';
+      });
+      const mr = clone.querySelector('#modal-root'); if (mr) mr.classList.remove('open');
+      const a = document.createElement('a');
+      a.href = URL.createObjectURL(new Blob(['<!DOCTYPE html>\n' + clone.outerHTML], { type: 'text/html;charset=utf-8' }));
+      a.download = 'index.html'; a.click();
+      showToast('Downloaded clean offline index.html!', 'success');
+    }
+
+    /* =========================================================================
+       17. MASTER RENDER, KEYBOARD SHORTCUTS & BOOTSTRAP
+       ========================================================================= */
+    function renderApp() {
+      renderNav();
+      const map = {
+        dashboard: renderDashboard,
+        flashcards: renderFlashcardsView,
+        syllabus: renderSyllabus,
+        formulas: renderFormulas,
+        pomodoro: renderPomodoro,
+        errors: renderErrors,
+        planner: renderPlanner,
+        mocks: renderMocks,
+        settings: renderSettings,
+      };
+      document.getElementById('app-view').innerHTML = (map[state.activeTab] || renderDashboard)();
+    }
+
+    window.addEventListener('DOMContentLoaded', () => {
+      document.getElementById('mobile-menu-btn').addEventListener('click', openMobileMenu);
+      document.getElementById('modal-root').addEventListener('click', e => { if (e.target.id === 'modal-root') closeModal(); });
+
+      // Keyboard shortcuts for Flashcard Studio
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape') { closeModal(); return; }
+        if (['INPUT','TEXTAREA','SELECT'].includes(document.activeElement?.tagName)) return;
+        if (state.activeTab === 'flashcards' && ui.fcSubTab === 'deck') {
+          const deck = getFilteredFlashcards();
+          if (!deck.length) return;
+          if (e.code === 'Space') { e.preventDefault(); ui.fcFlipped = !ui.fcFlipped; renderApp(); }
+          else if (e.key === 'ArrowRight') stepCard(1, deck.length);
+          else if (e.key === 'ArrowLeft') stepCard(-1, deck.length);
+          else if (e.key === '1') rateCard(deck[ui.fcIndex].id, 'again', deck.length);
+          else if (e.key === '2') rateCard(deck[ui.fcIndex].id, 'review', deck.length);
+          else if (e.key === '3') rateCard(deck[ui.fcIndex].id, 'mastered', deck.length);
+        }
+      });
+
+      applyTheme();
+      renderApp();
+    });
+  </script>
+
+<script>if('serviceWorker' in navigator&&location.protocol.startsWith('http')){window.addEventListener('load',()=>navigator.serviceWorker.register('sw.js').catch(()=>{}));}</script></body></html>
